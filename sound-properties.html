@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self' blob:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>音調、響度與音色｜聲音探索工具</title>
+  <link rel="stylesheet" href="sound-properties.css"><link rel="stylesheet" href="sound-live.css"><script src="sound-properties.js" defer></script>
+<link rel="stylesheet" href="music-classroom.css"></head>
+<body>
+<main><div class="classroom-entry"><a href="./#category/sound" target="_top">← 聲音與音樂</a><span>音樂教室</span></div>
+  <header class="hero"><div><p class="eyebrow">SOUND STUDIO / 自然 × 音樂</p><h1>看見聲音的個性</h1><p class="intro">同一個音，可以有不同的聲音。從你熟悉的鋼琴，聽見頻率、振幅與音色。</p></div><div class="hero-wave" aria-hidden="true">∿<span>∿</span>∿</div></header>
+  <div class="toolbar"><label class="toggle"><input id="hints" type="checkbox" checked> 顯示判斷線索</label><label class="volume">播放音量 <input id="volume" type="range" min="0" max="50" value="15" aria-label="播放音量，與波形振幅分開"><output id="volume-value">15%</output></label><button id="stop" class="stop">■ 停止播放</button></div>
+  <p class="status" id="status" role="status" aria-live="polite">先看波形，再按播放。預設低音量，不會自動發聲。</p>
+  <nav class="tabs" role="tablist" aria-label="聲音探索區域"><button id="tab-lab" role="tab" aria-selected="true" aria-controls="lab" tabindex="0">01 聲音實驗</button><button id="tab-instruments" role="tab" aria-selected="false" aria-controls="instruments" tabindex="-1">02 樂器比較</button><button id="tab-music" role="tab" aria-selected="false" aria-controls="music" tabindex="-1">03 經典音樂</button></nav>
+
+  <section id="lab" role="tabpanel" aria-labelledby="tab-lab">
+    <div class="section-head"><div><h2>一次只改一件事</h2><p>比較 A 與 B：音變高了、變響了，還是換了一種聲音？</p></div><div class="presets"><button data-preset="frequency">只改頻率</button><button data-preset="amplitude">只改振幅</button><button data-preset="wave">只改波形</button></div></div>
+    <div class="live-controls"><label>固定比較條件 <select id="lab-lock" aria-label="聲音實驗要固定哪個參數"><option value="none">自由調整</option><option value="frequency">固定頻率，只調振幅</option><option value="amplitude">固定振幅，只調頻率</option><option value="both">固定頻率與振幅，只改波形</option></select></label><p id="lock-description">按播放後會持續發聲；拖曳滑桿時，聲音與波形同步改變。按停止結束。</p></div>
+    <div class="duo" id="lab-panels"></div>
+    <div class="piano-strip"><div><strong>用鋼琴上的音來試</strong><p>選一個音，放到 <label><select id="note-target" aria-label="音名按鈕要調整哪一組"><option>A</option><option>B</option></select></label> 組。只改頻率，不改振幅與波形。</p></div><div class="keys" id="note-keys"></div></div>
+    <aside class="insight hint"><h3>把聽見的變化說清楚</h3><p id="lab-result"></p><p>頻率看「完整形狀重複幾次」，不是數小尖峰。相同頻率的不同波形，音色仍可能不同。</p></aside>
+  </section>
+
+  <section id="instruments" role="tabpanel" aria-labelledby="tab-instruments" hidden>
+    <div class="section-head"><div><h2>同一個 C5，四種個性</h2><p>鋼琴、小提琴、大提琴與直笛的真實錄音。先聽，再找波形哪裡不同。</p></div><span class="pill">C5 · Do · 約 523.25 Hz</span></div>
+    <div class="duo" id="instrument-panels"></div>
+    <label class="position-control">放大哪個時刻的波形？ <input id="sample-position" type="range" min="0" max="900" value="200" step="10"><output id="sample-position-value">起音後 200 ms</output></label>
+    <aside class="insight hint"><h3>音色不只是一個形狀</h3><p>鋼琴敲擊後逐漸衰減；弓弦與吹奏能持續供給能量。觀察起音、持續、衰減，以及基頻上方的泛音分布。</p><p>四段錄音已微調至同一 C5 基準，採相同平均訊號能量（RMS）。這不保證聽起來完全一樣響；演奏方式、頻率與設備都會影響聽感。</p><p>波形與頻譜提供音色線索，不能只靠一張波形圖唯一判定樂器。</p></aside>
+  </section>
+
+  <section id="music" role="tabpanel" aria-labelledby="tab-music" hidden>
+    <div class="section-head"><div><h2>從一個音，走進一段音樂</h2><p>先欣賞原曲，再把同一段旋律換成不同樂器。</p></div></div>
+    <div class="piece-picker" id="piece-picker" aria-label="選擇曲目"></div>
+    <div class="music-layout"><article class="panel original"><p class="eyebrow">原曲錄音 · 20 秒選段</p><h3 id="piece-title"></h3><p id="piece-composer"></p><button id="play-original" class="play">▶ 播放原曲片段</button><figure><figcaption>合奏／混合聲音的整段包絡</figcaption><canvas id="music-envelope" role="img" aria-label="原曲片段音量隨時間的包絡"></canvas></figure><div class="progress" id="music-progress" aria-label="播放進度"></div><figure><figcaption>此刻的波形 · 相同 20 ms 時窗</figcaption><canvas id="music-wave" role="img" aria-label="目前音樂片段的時間波形"></canvas></figure><p class="small">合奏是多個聲音的疊加，不能從整段波形直接指定單一樂器或單一音高。</p><div id="piece-credit" class="credit"></div></article>
+    <article class="panel arrangement"><p class="eyebrow">取樣重播的教學改編</p><h3>旋律一樣，換誰來演奏？</h3><p>四小節單旋律 · 固定 96 BPM · 沒有原曲伴奏</p><label>演奏音色 <select id="melody-instrument" aria-label="教學改編的樂器音色"></select></label><button id="play-melody" class="play">▶ 播放四小節改編</button><div id="melody-notes" class="melody-notes" aria-label="四小節音符時間線"></div><figure><figcaption>實際重播旋律的包絡</figcaption><canvas id="melody-envelope" role="img" aria-label="教學改編音訊包絡"></canvas></figure><figure><figcaption>目前音符的波形 · 20 ms</figcaption><canvas id="melody-wave" role="img" aria-label="教學改編目前音符的波形"></canvas></figure><p class="small">保留相同音符與節奏，使用真實單音錄音變速移調重播。這是教學示範，不等同真人演奏；移調也會改變音色與起音速度。</p><div id="melody-credit" class="credit"></div></article></div>
+    <aside class="insight hint"><h3>聽完再回答</h3><p>換樂器後，旋律與節奏有變嗎？哪些起音或泛音特徵讓你猜出樂器？你聽見的「比較高」與「比較亮」，是同一件事嗎？</p></aside>
+  </section>
+
+  <footer><p>波形縱軸：相對訊號振幅，並非空氣位移或實測分貝。音量控制只調整播放，不改變比較圖的刻度。</p><details><summary>錄音來源、改編與授權</summary><div id="all-credits"></div><p>各音檔的授權與處理紀錄也保存在 <a href="sound-assets/manifest.json" target="_blank" rel="noopener">素材清單</a>。四季錄音選段依 CC BY-SA 4.0 分享；四季教學旋律依來源 CC BY-SA 3.0 分享。</p></details></footer>
+</main>
+</body></html>

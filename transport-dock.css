@@ -1,0 +1,17 @@
+/* Scoped to the sled, train and speaker pages that explicitly import this file. */
+.transport-dock{position:fixed;z-index:20;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);border:1px solid #5f8b94;border-radius:14px;background:#101f28fa;color:#edf7f6;box-shadow:0 6px 25px #0008,0 0 0 1px #a9ecff10;backdrop-filter:blur(10px);padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));}
+.transport-dock[hidden]{display:none!important}
+.transport-dock .docked-controls{position:static!important;top:auto!important;bottom:auto!important;margin:0!important;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;width:auto}
+.transport-dock button{min-height:44px;white-space:nowrap;touch-action:manipulation}
+.transport-dock .buttons{flex-wrap:nowrap;gap:8px}
+.transport-dock .clock{margin:0 0 0 8px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.transport-dock .clock small{font-size:11px}
+.transport-dock .clock>span:first-child,.transport-dock .clock small:not(output small){display:none}
+.transport-dock .clock #time{display:inline!important}
+.transport-dock .clock output{font:700 18px ui-monospace,monospace}
+.transport-space{height:var(--transport-height,90px);pointer-events:none}
+.has-transport-dock{scroll-padding-bottom:calc(var(--transport-height,90px) + 16px)}
+.has-transport-dock :is(button,input,select,summary,a){scroll-margin-block:20px calc(var(--transport-height,90px) + 20px)}
+.transport-dock button:focus-visible{outline:3px solid #ffe296;outline-offset:3px}
+@media(max-width:600px){.transport-dock{max-width:calc(100% - 12px);padding:6px 7px;padding-bottom:max(6px,env(safe-area-inset-bottom));border-radius:11px}.transport-dock .docked-controls{gap:5px}.transport-dock .buttons{gap:5px}.transport-dock button{font-size:12px!important;padding:8px!important;min-width:0!important}.transport-dock .clock{font-size:11px;margin-left:3px}.transport-dock .clock output{font-size:13px}}
+@media(forced-colors:active){.transport-dock{background:Canvas;color:CanvasText;border:2px solid CanvasText;box-shadow:none}}

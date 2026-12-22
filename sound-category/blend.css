@@ -1,0 +1,7 @@
+/* C geometry and complete anchor hit areas, on the unchanged B backdrop. */
+body[data-blend] #tools{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px;gap:28px 60px}
+body[data-blend] .tool{border:0;background:radial-gradient(ellipse at bottom,#615d8b38,transparent 72%);border-radius:45%;padding:20px 32px;text-align:center;box-shadow:inset 0 -2px #c6a1db77}
+body[data-blend] .icon{font-size:64px;text-shadow:0 8px 30px #e1a4d341}
+body[data-blend] .tone{transform:rotate(-3deg)}body[data-blend] .echo{transform:rotate(3deg)}
+@media(hover:hover){body[data-blend] .tool:hover{transform:translateY(-5px);box-shadow:inset 0 -2px #f2caedaa,0 10px 35px #d6a6eb15}}
+@media(max-width:520px){body[data-blend] #tools{gap:16px}body[data-blend] .tool{padding:15px 8px;transform:none}body[data-blend] .icon{font-size:48px}}

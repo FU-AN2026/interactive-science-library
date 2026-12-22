@@ -1,0 +1,20 @@
+.comparison-embedded .scene-nav{display:none!important}.comparison-embedded .scene{bottom:calc(100vh - var(--visible-bottom,100vh) + 90px)!important}.comparison-embedded .drawer-open .scene{bottom:var(--scene-safe-bottom,335px)!important}.comparison-embedded .controls{bottom:calc(100vh - var(--visible-bottom,100vh) + var(--transport-height,84px) + 8px)!important}.comparison-embedded .sound-extras{bottom:calc(100vh - var(--visible-bottom,100vh) + 70px)!important}.comparison-embedded .effect-note{bottom:calc(100vh - var(--visible-bottom,100vh) + 104px)!important}@media(max-width:900px){.comparison-embedded .effect-controls{top:8px}.comparison-embedded .lesson-tabs{top:90px}.comparison-embedded .lesson{top:148px}.comparison-embedded .controls{grid-template-columns:1fr;padding:8px 12px;max-height:190px}.comparison-embedded .controls .control-block{display:grid;grid-template-columns:105px 1fr;gap:0 10px}.comparison-embedded .controls .control-block:has(input:disabled){display:none}.comparison-embedded .controls .control-title{grid-column:1/-1}.comparison-embedded .controls .value{margin:0}.comparison-embedded .controls .modes{margin-bottom:3px}.comparison-embedded .controls .control-block input[type=range]{width:100%}.comparison-embedded .controls .modes button{min-height:44px}.comparison-embedded .controls #fixed-condition{font-size:11px!important}}
+
+.comparison-embedded .controls{background:#172b3aF7;border-color:#8897b3}.comparison-embedded .controls .modes button{background:#25384c;color:#e8e4f3;border-color:#8f86ad}.comparison-embedded .controls .modes button[aria-pressed=true]{background:#4b5277;color:#fff}.comparison-embedded .controls .value input{border-color:#8b9ebb;background:#193242;color:#bde7ee}
+
+.comparison-embedded .controls{grid-template-columns:1fr;padding:8px 12px;max-height:190px}
+.comparison-embedded .controls .control-block{display:grid;grid-template-columns:105px 1fr;gap:0 10px}
+.comparison-embedded .controls .control-block:has(input:disabled){display:none}
+.comparison-embedded .controls .control-title{grid-column:1/-1}
+.comparison-embedded .controls .value{margin:0}
+.comparison-embedded .controls .modes{margin-bottom:3px}
+.comparison-embedded .controls .control-block input[type=range]{width:100%}
+.comparison-embedded .controls .modes button{min-height:44px}
+.comparison-embedded .controls .modes button[aria-pressed=true]{background:#4b5277!important;color:#fff!important;border-color:#b7a9d4!important}
+.comparison-embedded .effect-note{display:none}
+.comparison-embedded .scene{right:0!important;width:auto!important}
+@media(max-width:600px){
+ .comparison-embedded .scene,.comparison-embedded .drawer-open .scene{top:var(--scene-safe-top,435px)!important;bottom:auto!important;height:250px!important}
+ .comparison-embedded .controls{top:calc(var(--scene-safe-top,435px) + 262px)!important;bottom:auto!important;max-height:210px}
+ .comparison-embedded .sound-extras{top:calc(var(--scene-safe-top,435px) + 220px)!important;bottom:auto!important}
+}

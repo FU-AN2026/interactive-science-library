@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="用兩道連續任務練習平面鏡成像：先放對位置，再處理箭頭、時鐘、數字、文字或大寫英文字母的鏡像外觀。">
+  <title>鏡中像・兩關互動練習</title>
+  <style>
+    :root{color-scheme:light dark;--bg:light-dark(#eef5f7,#0d1723);--surface:light-dark(#fff,#172635);--ink:light-dark(#13283a,#eef7fa);--muted:light-dark(#52697a,#b5c9d6);--line:light-dark(#c6d7e1,#385064);--accent:light-dark(#0e7380,#83dfd3);--accent2:light-dark(#db6b31,#ff9d69);--ok:light-dark(#16794f,#69d69e);--warn:light-dark(#9a5a00,#ffc46b);--soft:light-dark(#e5f4f1,#203c43);--shadow:0 16px 42px light-dark(#173c4e18,#0005)}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 system-ui,-apple-system,"Noto Sans TC",sans-serif}.shell{width:min(100%,1080px);margin:auto;padding:clamp(16px,3vw,34px)}
+    h1{font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.2;margin:0}.intro{color:var(--muted);margin:.5rem 0 1.2rem}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}.progress{display:flex;gap:8px;flex-wrap:wrap}.step{padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-weight:700;font-size:.9rem}.step.active{background:var(--soft);border-color:var(--accent);color:var(--accent)}.step.done{border-color:var(--ok);color:var(--ok)}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:var(--shadow)}.kind-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}.kind{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:12px 8px;font-weight:800;cursor:pointer}.kind[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent)}.chooser{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.preset{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:16px;padding:12px;cursor:pointer;min-height:112px}.preset:hover,.preset:focus-visible{border-color:var(--accent)}.preset[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}.preset svg{width:100%;height:62px;display:block}.preset span{display:block;margin-top:6px;font-weight:700}.custom-box{margin-top:20px;padding:16px;border:1px dashed var(--line);border-radius:16px}.custom-box h3{margin:0 0 10px}.fields{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.field{display:grid;gap:5px;min-width:150px;flex:1}.field label{font-size:.88rem;color:var(--muted);font-weight:700}.field input,.field select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}.custom-message{min-height:1.5em;color:var(--warn);margin:8px 0 0}
+    .taskbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.taskbar h2{font-size:1.2rem;margin:0}.question-count{color:var(--muted);font-weight:700}.board{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:light-dark(#f9fcfd,#101d28);touch-action:none}.board svg{display:block;width:100%;height:auto;min-height:340px}.mirror{stroke:#7b94a5;stroke-width:12}.mirror-shine{stroke:#e9f6f8;stroke-width:3;stroke-dasharray:10 12}.guide{stroke:var(--accent2);stroke-width:2;stroke-dasharray:8 7;opacity:0}.guide.show{opacity:.7}.object-box{fill:light-dark(#f6fbfc,#162834);stroke:var(--line);stroke-width:2}.source-label,.side-label{fill:var(--muted);font-size:20px;font-weight:700}.arrow-line{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}.arrow-head{fill:var(--ink)}.ghost{cursor:grab}.ghost.dragging{cursor:grabbing}.ghost-box{fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:3;stroke-dasharray:10 7}.ghost-dot{fill:var(--accent)}.source-dot{fill:var(--accent);opacity:.3}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:12px;padding:11px 17px;font:700 1rem/1 system-ui,-apple-system,"Noto Sans TC",sans-serif;cursor:pointer}.primary{background:var(--accent);color:light-dark(#fff,#08262a)}.secondary{background:var(--soft);color:var(--accent);border:1px solid var(--accent)}.quiet{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.feedback{min-height:2.2rem;margin:12px 0 0;font-weight:700}.feedback.ok{color:var(--ok)}.feedback.try{color:var(--warn)}
+    .student-line{stroke:var(--accent);stroke-width:10;stroke-linecap:round;fill:none}.draft-line{stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-dasharray:12 8;opacity:.72}.construction-guide{stroke:var(--accent2);stroke-width:3;stroke-dasharray:9 8;fill:none}.target-hint{fill:var(--accent2);fill-opacity:.14;stroke:var(--accent2);stroke-width:3}.draw-status{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-weight:700}.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}.option{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:16px;padding:10px;cursor:pointer}.option:hover,.option:focus-visible{border-color:var(--accent)}.option.selected{border-color:var(--accent);background:var(--soft)}.option.correct{border-color:var(--ok)}.option.wrong{border-color:var(--accent2)}.option svg{width:100%;height:110px}.option strong{display:block;text-align:center}.object-text{fill:var(--ink);font-size:43px;font-weight:700;text-anchor:middle;dominant-baseline:central}.clock-face{fill:light-dark(#fff,#142633);stroke:var(--ink);stroke-width:4}.clock-tick{stroke:var(--ink);stroke-width:3}.clock-hand{stroke:var(--ink);stroke-linecap:round}.seven{stroke:var(--ink);stroke-width:8;stroke-linecap:round}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.result{border:1px solid var(--line);border-radius:16px;padding:16px}.result b{display:block;font-size:1.08rem}.result span{color:var(--muted)}.why-panel{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:18px;background:light-dark(#f8fbfc,#101d28)}.why-panel h3{margin:0 0 6px}.why-modes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.why-mode{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer}.why-mode[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent)}.why-board{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}.why-board svg{display:block;width:100%;height:auto}.axis{stroke:var(--muted);stroke-width:2}.axis-local-u{stroke:var(--ok);stroke-width:5}.axis-local-v{stroke:var(--accent2);stroke-width:5}.why-mirror{stroke:#7694a5;stroke-width:10}.why-point{fill:var(--accent)}.why-image{fill:var(--accent2)}.why-svg-text{fill:var(--ink);font-size:20px;font-weight:700}.why-muted{fill:var(--muted);font-size:17px}.formula-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.formula-item{padding:12px;border:1px solid var(--line);border-radius:12px}.formula-item b{display:block}.signed-line{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px;text-align:center;font-weight:800}.signed-line .bar{height:4px;background:linear-gradient(90deg,var(--accent2),var(--line),var(--accent));position:relative;min-width:180px}.signed-line .zero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--surface);border:2px solid var(--ink);border-radius:50%;width:16px;height:16px}.note{color:var(--muted);font-size:.92rem}.hidden{display:none!important}
+    @media(max-width:720px){.chooser,.options{grid-template-columns:repeat(2,minmax(0,1fr))}.kind-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.board svg{min-height:300px}.side-label{font-size:17px}}@media(max-width:430px){.shell{padding:12px}.panel{border-radius:16px;padding:14px}.preset{padding:8px}.board svg{min-height:270px}.actions .btn{flex:1}.summary{grid-template-columns:1fr}.kind-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="top"><div><h1>鏡中像・兩關互動練習</h1><p class="intro">先處理「像在哪裡」，再處理「像長什麼樣」。從推薦素材開始，也能自由探索。</p></div><div class="progress" aria-label="練習進度"><span class="step active" id="stepChoose">選素材</span><span class="step" id="stepPlace">① 放位置</span><span class="step" id="stepLook">② 看外觀</span></div></div>
+    <section class="panel" id="choosePanel" aria-labelledby="chooseTitle">
+      <h2 id="chooseTitle">先選一種素材</h2>
+      <div class="kind-tabs" id="kindTabs" aria-label="素材類型"></div>
+      <p class="note" id="kindNote"></p>
+      <div class="chooser" id="chooser"></div>
+      <div class="custom-box"><h3>自由探索</h3><div class="fields" id="customFields"></div><p class="custom-message" id="customMessage"></p></div>
+      <div class="actions"><button class="btn primary" id="startBtn" disabled>開始兩關練習</button></div>
+    </section>
+    <section class="panel hidden" id="practicePanel" aria-live="polite">
+      <div class="taskbar"><h2 id="taskTitle"></h2><span class="question-count" id="questionCount"></span></div>
+      <div id="placeStage">
+        <p id="placeInstruction"><strong>第一關：</strong>拖曳半透明外框，放到鏡中像應該出現的位置。</p>
+        <div class="board"><svg id="placeBoard" viewBox="0 0 900 500" role="img" aria-label="平面鏡兩側的方格與可拖曳外框">
+          <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1"/></pattern></defs>
+          <rect width="900" height="500" fill="url(#grid)"/>
+          <text class="side-label" id="placeFrontLabel" x="210" y="42" text-anchor="middle">鏡前</text><text class="side-label" id="placeBackLabel" x="690" y="42" text-anchor="middle">鏡後</text>
+          <line class="guide" id="distanceGuide" x1="210" y1="260" x2="690" y2="260"/>
+          <line class="mirror" id="placeMirror" x1="450" y1="52" x2="450" y2="458"/><line class="mirror-shine" id="placeMirrorShine" x1="450" y1="58" x2="450" y2="452"/>
+          <g id="sourceObject" transform="translate(210 260)"><rect class="object-box" x="-100" y="-75" width="200" height="150" rx="16"/><circle class="source-dot" cx="0" cy="0" r="6"/><g id="sourceArrow"></g></g>
+          <text class="source-label" id="sourceObjectLabel" x="210" y="370" text-anchor="middle">原物</text>
+          <g id="ghost" class="ghost" transform="translate(585 190)" tabindex="0" role="button" aria-label="可拖曳的鏡中像位置定位框"><rect class="ghost-box" x="-70" y="-70" width="140" height="140" rx="20"/><circle class="ghost-dot" cx="0" cy="0" r="7"/></g>
+        </svg></div>
+        <div class="actions"><button class="btn primary" id="checkPlace">檢查位置</button><button class="btn secondary" id="hintPlace">提示</button><button class="btn quiet" id="backChoose">重新選卡</button></div>
+        <p class="feedback" id="placeFeedback"></p>
+      </div>
+      <div id="lookStage" class="hidden">
+        <p id="lookInstruction"><strong>第二關：</strong>位置已經固定。</p>
+        <div class="board"><svg id="drawBoard" viewBox="0 0 900 500" role="img" aria-label="在鏡面另一側逐段畫出箭頭">
+          <rect width="900" height="500" fill="url(#grid)"/><line class="guide show" id="lookGuide" x1="210" y1="260" x2="690" y2="260"/>
+          <line class="mirror" id="lookMirror" x1="450" y1="52" x2="450" y2="458"/><line class="mirror-shine" id="lookMirrorShine" x1="450" y1="58" x2="450" y2="452"/>
+          <g id="lookSourceObject" transform="translate(210 260)"><rect class="object-box" x="-100" y="-75" width="200" height="150" rx="16"/><g id="lookSource"></g></g>
+          <g id="lookTargetObject" transform="translate(690 260)"><rect class="ghost-box" x="-100" y="-75" width="200" height="150" rx="16"/></g>
+          <g id="hintLayer"></g><g id="drawLayer"></g><line id="draftLine" class="draft-line hidden" x1="0" y1="0" x2="0" y2="0"/>
+          <text class="source-label" id="lookSourceLabel" x="210" y="370" text-anchor="middle">原物</text><text class="source-label" id="lookTargetLabel" x="690" y="370" text-anchor="middle">像的位置已固定</text>
+        </svg></div>
+        <div id="drawControls"><div class="draw-status"><span id="segmentStatus">準備畫第 1 段</span><span>按住 → 拖曳 → 放開</span></div>
+          <div class="actions"><button class="btn secondary" id="hintLook">提示</button><button class="btn quiet" id="undoLine" disabled>上一步</button><button class="btn quiet" id="clearLines" disabled>全部清除</button></div></div>
+        <div id="choiceControls" class="hidden"><div class="options" id="options" role="group" aria-label="鏡中外觀選項"></div><div class="actions"><button class="btn primary" id="checkChoice" disabled>檢查外觀</button><button class="btn secondary" id="hintChoice">提示</button></div></div>
+        <p class="feedback" id="lookFeedback"></p>
+      </div>
+      <div id="summaryStage" class="hidden">
+        <h2>這一題完成了</h2><div class="summary"><div class="result"><b>第一關・位置</b><span id="placeResult"></span></div><div class="result"><b>第二關・外觀</b><span id="lookResult"></span></div></div>
+        <p class="note">完成一題不代表所有鏡像都已穩定；換一張箭頭卡再檢查一次。</p>
+        <div class="actions"><button class="btn secondary" id="whyBtn" aria-expanded="false">為什麼在這裡？</button><button class="btn primary" id="nextBtn">換下一張推薦卡</button><button class="btn quiet" id="finishBtn">回到選卡</button></div>
+        <section class="why-panel hidden" id="whyPanel" aria-labelledby="whyTitle">
+          <h3 id="whyTitle">光為什麼讓像出現在這裡？</h3>
+          <p class="note">原物發出的光照到鏡面後反射進入眼睛；眼睛會把反射光判斷成沿直線從鏡後傳來。把反射光向鏡後延長，延長線指向的位置就是虛像。因此，原物與像會在鏡面兩側，而且到鏡面的垂直距離相等。</p>
+          <h3>鏡面轉動後，這條規則會怎麼呈現？</h3>
+          <p class="note">先看自然科的「垂直鏡面、兩側等距」，再把它連到數學座標。數學是額外連結，不影響前兩關成績。</p>
+          <div class="why-modes" id="whyModes"><button class="why-mode" data-mode="vertical" aria-pressed="true">直鏡・y 軸</button><button class="why-mode" data-mode="horizontal" aria-pressed="false">橫鏡・x 軸</button><button class="why-mode" data-mode="diagonal" aria-pressed="false">右上斜鏡・y = x</button><button class="why-mode" data-mode="diagOther" aria-pressed="false">右下斜鏡・y = −x</button></div>
+          <div class="why-board"><svg viewBox="0 0 900 480" role="img" aria-label="鏡面方向與座標鏡射關係">
+            <line class="axis" x1="80" y1="240" x2="820" y2="240"/><line class="axis" x1="450" y1="38" x2="450" y2="442"/><text class="why-muted" x="810" y="226">x</text><text class="why-muted" x="466" y="54">y</text>
+            <line id="whyMirror" class="why-mirror" x1="450" y1="55" x2="450" y2="425"/>
+            <line id="whyU" class="axis-local-u" x1="450" y1="240" x2="450" y2="120"/><text id="whyULabel" class="why-svg-text" x="465" y="130">u</text>
+            <line id="whyV" class="axis-local-v" x1="450" y1="240" x2="570" y2="240"/><text id="whyVLabel" class="why-svg-text" x="555" y="225">v</text>
+            <circle id="whyP" class="why-point" cx="330" cy="160" r="11"/><text id="whyPLabel" class="why-svg-text" x="300" y="145">P(−3, 2)</text>
+            <circle id="whyImage" class="why-image" cx="570" cy="160" r="11"/><text id="whyImageLabel" class="why-svg-text" x="585" y="145">P′(3, 2)</text>
+          </svg></div>
+          <div class="formula-box"><div class="formula-item"><b id="whyGlobal">全域座標：(x, y) → (−x, y)</b><span class="note">這個寫法依賴鏡面恰好與座標軸重合且通過原點。</span></div><div class="formula-item"><b>鏡面座標：(u, v) → (u, −v)</b><span class="note">u 沿著鏡面；v 垂直鏡面。這條規則不因鏡面旋轉而改變。</span></div></div>
+          <div class="signed-line"><span>像：v = −d</span><div class="bar"><i class="zero"></i></div><span>原物：v = +d</span></div>
+          <p class="note" id="whyExplanation">直鏡與 y 軸重合，所以 x 正負改變、y 保持不變。</p>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script>
+    const NS='http://www.w3.org/2000/svg';
+    const library={
+      arrow:[
+        {id:'diagonal',kind:'arrow',name:'斜向箭頭',points:[[-72,45],[62,-42]]},
+        {id:'bent',kind:'arrow',name:'直角轉彎',points:[[-72,42],[-25,42],[-25,-45],[62,-45]]},
+        {id:'zigzag',kind:'arrow',name:'雙轉折箭頭',points:[[-75,42],[-30,42],[-30,-35],[20,-35],[20,20],[70,20]]},
+        {id:'hook',kind:'arrow',name:'折返箭頭',points:[[-70,-42],[35,-42],[35,35],[-55,35]]}
+      ],
+      clock:[
+        {id:'clock-220',kind:'clock',name:'2 時 20 分',time:'02:20'},
+        {id:'clock-415',kind:'clock',name:'4 時 15 分',time:'04:15'},
+        {id:'clock-745',kind:'clock',name:'7 時 45 分',time:'07:45'},
+        {id:'clock-1010',kind:'clock',name:'10 時 10 分',time:'10:10'}
+      ],
+      number:[
+        {id:'number-12',kind:'number',name:'一般數字 12',value:'12',style:'plain'},
+        {id:'number-25',kind:'number',name:'楷體感 25',value:'25',style:'kai'},
+        {id:'number-1203',kind:'number',name:'電子數字 1203',value:'1203',style:'seven'},
+        {id:'number-745',kind:'number',name:'電子時間 7:45',value:'7:45',style:'seven'}
+      ],
+      text:[
+        {id:'text-science',kind:'text',name:'理化',value:'理化',style:'sans'},
+        {id:'text-nature',kind:'text',name:'自然',value:'自然',style:'serif'},
+        {id:'text-optics',kind:'text',name:'光學',value:'光學',style:'kai'},
+        {id:'text-idiom',kind:'text',name:'學而不厭',value:'學而不厭',style:'kai'}
+      ],
+      letter:[
+        {id:'letter-f',kind:'letter',name:'大寫 F',value:'F',style:'sans'},
+        {id:'letter-l',kind:'letter',name:'大寫 L',value:'L',style:'sans'},
+        {id:'letter-r',kind:'letter',name:'大寫 R',value:'R',style:'sans'},
+        {id:'letter-g',kind:'letter',name:'大寫 G',value:'G',style:'sans'}
+      ]
+    };
+    const kindLabels={arrow:'箭頭',clock:'時鐘',number:'數字',text:'文字',letter:'大寫字母'};
+    const kindNotes={arrow:'選一張箭頭卡；第二關會逐線段建構。',clock:'選一個時間；第二關辨認指針鐘的鏡像。',number:'比較一般字型、楷體感與七段顯示。',text:'文字鏡像不是只交換字序，每個字形也會一起鏡射。',letter:'從外形不對稱的大寫字母開始，逐筆比較鏡射後的方向。'};
+    const mirrorDefs={
+      vertical:{name:'垂直鏡',angle:Math.PI/2,half:203},
+      horizontal:{name:'水平鏡',angle:0,half:380},
+      diagUp:{name:'右上斜鏡',angle:-Math.PI/4,half:270},
+      diagDown:{name:'右下斜鏡',angle:Math.PI/4,half:270}
+    };
+    const mirrorKeys=Object.keys(mirrorDefs),mirrorCenter={x:450,y:250};
+    let kind='arrow',selected=null,current=null,customCurrent=null,mirrorKey='vertical',previousMirror=null,mirrorBag=[],sourcePos={x:210,y:260},targetPos={x:690,y:260},ghostPos={x:585,y:190},dragOffset={x:0,y:0},dragging=false,placeHints=0,lookHints=0,lookErrors=0,placePassed=false,lookPassed=false,drawSegments=[],drawStart=null,drawing=false,selectedOption=null;
+    const $=id=>document.getElementById(id);
+    function matrixFor(transform='id'){
+      if(transform==='id')return[1,0,0,1];
+      if(transform==='r180')return[-1,0,0,-1];
+      const a=mirrorDefs[mirrorKey].angle,c=Math.cos(2*a),s=Math.sin(2*a),m=[c,s,s,-c];
+      return transform==='perp'?m.map(v=>-v):m;
+    }
+    function transformLocalPoint(p,transform='id'){const[a,b,c,d]=matrixFor(transform);return[a*p[0]+c*p[1],b*p[0]+d*p[1]];}
+    function arrowMarkup(points,transform='id'){
+      const pts=points.map(p=>transformLocalPoint(p,transform)); const end=pts.at(-1),prev=pts.at(-2); const angle=Math.atan2(end[1]-prev[1],end[0]-prev[0]); const size=22,base=18;
+      const shaft=pts.slice(0,-1).concat([[end[0]-base*Math.cos(angle),end[1]-base*Math.sin(angle)]]);
+      const a=[end[0]-size*Math.cos(angle-Math.PI/6),end[1]-size*Math.sin(angle-Math.PI/6)]; const b=[end[0]-size*Math.cos(angle+Math.PI/6),end[1]-size*Math.sin(angle+Math.PI/6)];
+      return `<polyline class="arrow-line" points="${shaft.map(p=>p.join(',')).join(' ')}"/><polygon class="arrow-head" points="${end.join(',')} ${a.join(',')} ${b.join(',')}"/>`;
+    }
+    function wrapTransform(markup,transform='id'){const[a,b,c,d]=matrixFor(transform);const value=transform==='id'?'':`matrix(${a} ${b} ${c} ${d} 0 0)`;return value?`<g transform="${value}">${markup}</g>`:markup;}
+    function clockMarkup(time,transform='id'){const [h,m]=time.split(':').map(Number),ha=(h%12*30+m*.5-90)*Math.PI/180,ma=(m*6-90)*Math.PI/180;let ticks='';for(let i=0;i<12;i++){const a=(i*30-90)*Math.PI/180;ticks+=`<line class="clock-tick" x1="${Math.cos(a)*48}" y1="${Math.sin(a)*48}" x2="${Math.cos(a)*58}" y2="${Math.sin(a)*58}"/>`;}return wrapTransform(`<circle class="clock-face" r="62"/>${ticks}<line class="clock-hand" stroke-width="7" x1="0" y1="0" x2="${Math.cos(ha)*34}" y2="${Math.sin(ha)*34}"/><line class="clock-hand" stroke-width="5" x1="0" y1="0" x2="${Math.cos(ma)*48}" y2="${Math.sin(ma)*48}"/><circle class="arrow-head" r="6"/>`,transform);}
+    const segMap={0:'abcdef',1:'bc',2:'abdeg',3:'abcdg',4:'bcfg',5:'acdfg',6:'acdefg',7:'abc',8:'abcdefg',9:'abcdfg'};
+    function sevenMarkup(value,transform='id'){const chars=[...value],unit=34,gap=8,total=chars.reduce((n,c)=>n+(c===':'?14:unit)+gap,0)-gap;let x=-total/2,out='';const lines={a:[4,0,30,0],b:[32,3,32,27],c:[32,33,32,57],d:[4,60,30,60],e:[2,33,2,57],f:[2,3,2,27],g:[4,30,30,30]};for(const c of chars){if(c===':'){out+=`<circle class="arrow-head" cx="${x+5}" cy="21" r="3"/><circle class="arrow-head" cx="${x+5}" cy="41" r="3"/>`;x+=22;continue;}for(const key of segMap[c]||''){const l=lines[key];out+=`<line class="seven" x1="${x+l[0]}" y1="${l[1]-30}" x2="${x+l[2]}" y2="${l[3]-30}"/>`;}x+=unit+gap;}return wrapTransform(out,transform);}
+    function textMarkup(value,style='sans',transform='id'){const fonts={sans:'system-ui, Noto Sans TC, sans-serif',serif:'Georgia, Noto Serif TC, serif',kai:'DFKai-SB, BiauKai, KaiTi, serif'};const safe=String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const size=[...value].length>3?36:45;return wrapTransform(`<text class="object-text" x="0" y="0" style="font-family:${fonts[style]};font-size:${size}px">${safe}</text>`,transform);}
+    function objectMarkup(item,transform='id'){if(item.kind==='arrow')return arrowMarkup(item.points,transform);if(item.kind==='clock')return clockMarkup(item.time,transform);if(item.style==='seven')return sevenMarkup(item.value,transform);return textMarkup(item.value,item.style,transform);}
+    function renderKindTabs(){$('kindTabs').innerHTML=Object.keys(library).map(k=>`<button class="kind" data-kind="${k}" aria-pressed="${k===kind}">${kindLabels[k]}</button>`).join('');}
+    function renderChooser(){const items=library[kind];$('kindNote').textContent=kindNotes[kind];$('chooser').innerHTML=items.map(p=>`<button class="preset" data-id="${p.id}" aria-pressed="false"><svg viewBox="-100 -75 200 150" aria-hidden="true"><g>${objectMarkup(p)}</g></svg><span>${p.name}</span></button>`).join('');renderCustomFields();}
+    function renderCustomFields(){
+      const forms={
+        arrow:'<div class="field"><label for="customArrow">箭頭類型</label><select id="customArrow"><option value="diagonal">斜向箭頭</option><option value="bent">直角轉彎</option><option value="zigzag">雙轉折箭頭</option><option value="hook">折返箭頭</option></select></div><button class="btn secondary" id="customStart">使用我的選擇</button>',
+        clock:'<div class="field"><label for="customTime">時間</label><input id="customTime" type="time" value="07:45"></div><button class="btn secondary" id="customStart">使用我的時間</button>',
+        number:'<div class="field"><label for="customNumber">最多 4 個數字，可含冒號</label><input id="customNumber" inputmode="numeric" maxlength="5" value="12"></div><div class="field"><label for="customNumberStyle">顯示方式</label><select id="customNumberStyle"><option value="plain">一般黑體</option><option value="kai">楷體感</option><option value="seven">七段顯示</option></select></div><button class="btn secondary" id="customStart">使用我的數字</button>',
+        text:'<div class="field"><label for="customText">最多 4 個中文字</label><input id="customText" maxlength="4" value="理化"></div><div class="field"><label for="customTextStyle">字型</label><select id="customTextStyle"><option value="sans">黑體</option><option value="serif">明體</option><option value="kai">楷體感</option></select></div><button class="btn secondary" id="customStart">使用我的文字</button>',
+        letter:'<div class="field"><label for="customLetter">1～4 個大寫英文字母</label><input id="customLetter" maxlength="4" value="ABC" autocapitalize="characters"></div><button class="btn secondary" id="customStart">使用我的字母</button>'
+      };$('customFields').innerHTML=forms[kind];$('customMessage').textContent='';$('customStart').addEventListener('click',startCustom);
+    }
+    function startCustom(){let item;if(kind==='arrow'){item={...library.arrow.find(p=>p.id===$('customArrow').value),id:'custom-arrow',name:'自選箭頭',custom:true};}else if(kind==='clock'){const time=$('customTime').value;if(!time){$('customMessage').textContent='請先選擇時間。';return;}item={id:'custom-clock',kind:'clock',name:`${Number(time.slice(0,2))} 時 ${time.slice(3)} 分`,time,custom:true};}else if(kind==='number'){const value=$('customNumber').value.trim();if(!/^\d{1,4}$|^\d{1,2}:\d{2}$/.test(value)){$('customMessage').textContent='請輸入 1～4 個數字，或像 7:45 的時間格式。';return;}item={id:'custom-number',kind:'number',name:`自訂數字 ${value}`,value,style:$('customNumberStyle').value,custom:true};}else if(kind==='letter'){const value=$('customLetter').value.trim().toUpperCase();if(!/^[A-Z]{1,4}$/.test(value)){$('customMessage').textContent='請輸入 1～4 個 A～Z 的大寫英文字母。';return;}item={id:'custom-letter',kind:'letter',name:`自訂字母 ${value}`,value,style:'sans',custom:true};}else{const value=$('customText').value.trim();if(!value||[...value].length>4){$('customMessage').textContent='請輸入 1～4 個中文字。';return;}item={id:'custom-text',kind:'text',name:`自訂文字「${value}」`,value,style:$('customTextStyle').value,custom:true};}customCurrent=item;start(item);}
+    renderKindTabs();renderChooser();
+    $('kindTabs').addEventListener('click',e=>{const b=e.target.closest('.kind');if(!b)return;kind=b.dataset.kind;selected=null;customCurrent=null;$('startBtn').disabled=true;renderKindTabs();renderChooser();});
+    $('chooser').addEventListener('click',e=>{const b=e.target.closest('.preset');if(!b)return;selected=b.dataset.id;customCurrent=null;document.querySelectorAll('.preset').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('startBtn').disabled=false;});
+    function setProgress(stage){[['stepChoose','choose'],['stepPlace','place'],['stepLook','look']].forEach(([id,key])=>{const el=$(id);el.classList.toggle('active',stage===key);el.classList.toggle('done',(key==='choose'&&stage!=='choose')||(key==='place'&&(stage==='look'||stage==='summary'))||(key==='look'&&stage==='summary'));});}
+    function pick(list){return list[Math.floor(Math.random()*list.length)];}
+    function nextMirror(){
+      if(!mirrorBag.length){mirrorBag=[...mirrorKeys];for(let i=mirrorBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[mirrorBag[i],mirrorBag[j]]=[mirrorBag[j],mirrorBag[i]];}if(mirrorBag.at(-1)===previousMirror)[mirrorBag[0],mirrorBag[mirrorBag.length-1]]=[mirrorBag.at(-1),mirrorBag[0]];}
+      mirrorKey=mirrorBag.pop();previousMirror=mirrorKey;
+    }
+    function mirrorVectors(){const a=mirrorDefs[mirrorKey].angle;return{u:{x:Math.cos(a),y:Math.sin(a)},n:{x:-Math.sin(a),y:Math.cos(a)}};}
+    function reflectPoint(point){const{n}=mirrorVectors(),dx=point[0]-mirrorCenter.x,dy=point[1]-mirrorCenter.y,k=2*(dx*n.x+dy*n.y);return[point[0]-k*n.x,point[1]-k*n.y];}
+    function setLine(id,p1,p2){const el=$(id);el.setAttribute('x1',p1.x);el.setAttribute('y1',p1.y);el.setAttribute('x2',p2.x);el.setAttribute('y2',p2.y);}
+    function setMirrorGraphics(){
+      const def=mirrorDefs[mirrorKey],{u,n}=mirrorVectors(),p1={x:mirrorCenter.x-u.x*def.half,y:mirrorCenter.y-u.y*def.half},p2={x:mirrorCenter.x+u.x*def.half,y:mirrorCenter.y+u.y*def.half};
+      ['placeMirror','placeMirrorShine','lookMirror','lookMirrorShine'].forEach(id=>setLine(id,p1,p2));
+      const front={x:mirrorCenter.x+n.x*215,y:mirrorCenter.y+n.y*215},back={x:mirrorCenter.x-n.x*215,y:mirrorCenter.y-n.y*215};
+      [['placeFrontLabel',front],['placeBackLabel',back]].forEach(([id,p])=>{const el=$(id);el.setAttribute('x',Math.max(45,Math.min(855,p.x)));el.setAttribute('y',Math.max(34,Math.min(468,p.y)));});
+      $('placeInstruction').innerHTML=`<strong>第一關・${def.name}：</strong>沿著垂直鏡面的方向，把外框放到鏡面另一側的等距位置。`;
+    }
+    function randomizePositions(){
+      nextMirror();
+      const{u,n}=mirrorVectors(),along=pick([-80,-40,0,40,80]),away=pick([130,150,165]);
+      sourcePos={x:mirrorCenter.x+u.x*along+n.x*away,y:mirrorCenter.y+u.y*along+n.y*away};
+      const reflected=reflectPoint([sourcePos.x,sourcePos.y]);targetPos={x:reflected[0],y:reflected[1]};
+      do{ghostPos={x:pick([120,200,280,360,540,620,700,780]),y:pick([95,155,215,285,345,405])};}
+      while(Math.hypot(ghostPos.x-targetPos.x,ghostPos.y-targetPos.y)<90);
+      setMirrorGraphics();
+      $('sourceObject').setAttribute('transform',`translate(${sourcePos.x} ${sourcePos.y})`);
+      $('sourceObjectLabel').setAttribute('x',sourcePos.x);$('sourceObjectLabel').setAttribute('y',Math.max(32,Math.min(475,sourcePos.y+110)));
+      $('distanceGuide').setAttribute('x1',sourcePos.x);$('distanceGuide').setAttribute('y1',sourcePos.y);$('distanceGuide').setAttribute('x2',targetPos.x);$('distanceGuide').setAttribute('y2',targetPos.y);
+      $('lookSourceObject').setAttribute('transform',`translate(${sourcePos.x} ${sourcePos.y})`);
+      const[a,b,c,d]=matrixFor('mirror');$('lookTargetObject').setAttribute('transform',`translate(${targetPos.x} ${targetPos.y}) matrix(${a} ${b} ${c} ${d} 0 0)`);
+      $('lookGuide').setAttribute('x1',sourcePos.x);$('lookGuide').setAttribute('y1',sourcePos.y);$('lookGuide').setAttribute('x2',targetPos.x);$('lookGuide').setAttribute('y2',targetPos.y);
+      $('lookSourceLabel').setAttribute('x',sourcePos.x);$('lookSourceLabel').setAttribute('y',Math.max(32,Math.min(475,sourcePos.y+110)));
+      $('lookTargetLabel').setAttribute('x',targetPos.x);$('lookTargetLabel').setAttribute('y',Math.max(32,Math.min(475,targetPos.y+110)));
+    }
+    function resetWhy(){$('whyPanel').classList.add('hidden');$('whyBtn').setAttribute('aria-expanded','false');}
+    function start(itemOrId=selected){const items=library[kind];current=typeof itemOrId==='object'?itemOrId:(items.find(p=>p.id===itemOrId)||items[0]);selected=current.id;placeHints=0;lookHints=0;lookErrors=0;placePassed=false;lookPassed=false;drawSegments=[];drawStart=null;drawing=false;selectedOption=null;resetWhy();randomizePositions();$('ghost').setAttribute('transform',`translate(${ghostPos.x} ${ghostPos.y})`);$('sourceArrow').innerHTML=objectMarkup(current);$('lookSource').innerHTML=objectMarkup(current);$('taskTitle').textContent=current.name;const index=items.findIndex(p=>p.id===current.id),mirrorName=mirrorDefs[mirrorKey].name;$('questionCount').textContent=current.custom?`自由探索・${mirrorName}・不保存輸入內容`:`推薦卡 ${index+1}／${items.length}・${mirrorName}`;$('choosePanel').classList.add('hidden');$('practicePanel').classList.remove('hidden');$('placeStage').classList.remove('hidden');$('lookStage').classList.add('hidden');$('summaryStage').classList.add('hidden');$('placeFeedback').textContent='';$('placeFeedback').className='feedback';$('distanceGuide').classList.remove('show');setProgress('place');}
+    $('startBtn').addEventListener('click',()=>start(selected)); $('backChoose').addEventListener('click',showChooser); $('finishBtn').addEventListener('click',showChooser);
+    function showChooser(){resetWhy();$('practicePanel').classList.add('hidden');$('choosePanel').classList.remove('hidden');setProgress('choose');}
+    function svgPoint(e){const svg=$('placeBoard'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return{x:p.x,y:p.y};}
+    $('ghost').addEventListener('pointerdown',e=>{dragging=true;$('ghost').classList.add('dragging');$('ghost').setPointerCapture(e.pointerId);const p=svgPoint(e);dragOffset={x:p.x-ghostPos.x,y:p.y-ghostPos.y};});
+    $('ghost').addEventListener('pointermove',e=>{if(!dragging)return;const p=svgPoint(e);ghostPos={x:Math.max(105,Math.min(795,p.x-dragOffset.x)),y:Math.max(80,Math.min(420,p.y-dragOffset.y))};$('ghost').setAttribute('transform',`translate(${ghostPos.x} ${ghostPos.y})`);});
+    $('ghost').addEventListener('pointerup',e=>{dragging=false;$('ghost').classList.remove('dragging');$('ghost').releasePointerCapture(e.pointerId);});
+    $('ghost').addEventListener('keydown',e=>{const step=e.shiftKey?10:4;if(e.key==='ArrowLeft')ghostPos.x-=step;if(e.key==='ArrowRight')ghostPos.x+=step;if(e.key==='ArrowUp')ghostPos.y-=step;if(e.key==='ArrowDown')ghostPos.y+=step;ghostPos.x=Math.max(105,Math.min(795,ghostPos.x));ghostPos.y=Math.max(80,Math.min(420,ghostPos.y));$('ghost').setAttribute('transform',`translate(${ghostPos.x} ${ghostPos.y})`);});
+    $('hintPlace').addEventListener('click',()=>{placeHints++;$('distanceGuide').classList.add('show');$('placeFeedback').className='feedback try';$('placeFeedback').textContent=placeHints===1?'提示：從原物向鏡面畫最短的垂線，再穿過鏡面延伸。':'再看橘色虛線：原物中心和像中心到鏡面的垂直距離要相等。';});
+    $('checkPlace').addEventListener('click',()=>{const dx=ghostPos.x-targetPos.x,dy=ghostPos.y-targetPos.y,{u,n}=mirrorVectors(),alongErr=Math.abs(dx*u.x+dy*u.y),normalErr=Math.abs(dx*n.x+dy*n.y);if(alongErr<=24&&normalErr<=24){placePassed=true;ghostPos={...targetPos};$('ghost').setAttribute('transform',`translate(${targetPos.x} ${targetPos.y})`);$('distanceGuide').classList.add('show');$('placeFeedback').className='feedback ok';$('placeFeedback').textContent='位置正確：在鏡面另一側，而且垂直鏡面的距離相等。';setTimeout(showLook,500);}else{$('placeFeedback').className='feedback try';$('placeFeedback').textContent=alongErr>normalErr?'還沒放對：像沿著鏡面的方向偏掉了，先找原物到鏡面的最短垂線。':'方向接近了，再比較原物和像到鏡面的垂直距離。';}});
+    function expectedPoints(){return current.points.map(p=>reflectPoint([sourcePos.x+p[0],sourcePos.y+p[1]]));}
+    function updateDrawUI(){
+      const pts=expectedPoints(),last=pts.at(-1),prev=pts.at(-2);
+      $('drawLayer').innerHTML=drawSegments.map((s,i)=>{let end=s[1];if(i===pts.length-2){const a=Math.atan2(s[1][1]-s[0][1],s[1][0]-s[0][0]);end=[s[1][0]-18*Math.cos(a),s[1][1]-18*Math.sin(a)];}return `<line class="student-line" x1="${s[0][0]}" y1="${s[0][1]}" x2="${end[0]}" y2="${end[1]}"/>`;}).join('');
+      if(drawSegments.length===pts.length-1){
+        const angle=Math.atan2(last[1]-prev[1],last[0]-prev[0]),size=22;
+        const a=[last[0]-size*Math.cos(angle-Math.PI/6),last[1]-size*Math.sin(angle-Math.PI/6)],b=[last[0]-size*Math.cos(angle+Math.PI/6),last[1]-size*Math.sin(angle+Math.PI/6)];
+        $('drawLayer').insertAdjacentHTML('beforeend',`<polygon class="arrow-head" points="${last.join(',')} ${a.join(',')} ${b.join(',')}"/>`);
+      }
+      const done=drawSegments.length,total=pts.length-1;$('segmentStatus').textContent=done===total?'線段完成，箭頭尖端已自動補上':`準備畫第 ${done+1}／${total} 段`;
+      $('undoLine').disabled=done===0;$('clearLines').disabled=done===0;
+    }
+    function clearHint(){$('hintLayer').innerHTML='';}
+    function showLook(){setProgress('look');$('placeStage').classList.add('hidden');$('lookStage').classList.remove('hidden');$('lookFeedback').textContent='';$('lookFeedback').className='feedback';drawSegments=[];lookHints=0;lookErrors=0;selectedOption=null;clearHint();if(current.kind==='arrow'){$('lookInstruction').innerHTML=`<strong>第二關・${mirrorDefs[mirrorKey].name}：</strong>位置已經固定。用滑鼠或手指逐段畫出鏡中的箭頭；完成線段後，系統會自動補上箭頭尖端。`;$('drawControls').classList.remove('hidden');$('choiceControls').classList.add('hidden');updateDrawUI();}else{$('lookInstruction').innerHTML=`<strong>第二關・${mirrorDefs[mirrorKey].name}：</strong>位置已經固定。逐點沿垂直鏡面的方向比較，選出正確外觀。`;$('drawControls').classList.add('hidden');$('choiceControls').classList.remove('hidden');renderChoices();}}
+    function renderChoices(){const order=['id','mirror','perp','r180'].sort(()=>Math.random()-.5);$('options').innerHTML=order.map((t,i)=>`<button class="option" data-transform="${t}"><svg viewBox="-100 -75 200 150" aria-hidden="true"><g>${objectMarkup(current,t)}</g></svg><strong>選項 ${String.fromCharCode(65+i)}</strong></button>`).join('');$('checkChoice').disabled=true;}
+    $('options').addEventListener('click',e=>{const b=e.target.closest('.option');if(!b)return;selectedOption=b.dataset.transform;document.querySelectorAll('.option').forEach(x=>x.classList.toggle('selected',x===b));$('checkChoice').disabled=false;});
+    $('checkChoice').addEventListener('click',()=>{const buttons=[...document.querySelectorAll('.option')];buttons.forEach(b=>b.classList.remove('correct','wrong'));if(selectedOption==='mirror'){buttons.find(b=>b.dataset.transform==='mirror')?.classList.add('correct');lookPassed=true;$('lookFeedback').className='feedback ok';$('lookFeedback').textContent='外觀正確：整個圖形的每個點，都沿垂直鏡面的方向跨到另一側等距處。';setTimeout(showSummary,650);}else{lookErrors++;buttons.find(b=>b.dataset.transform===selectedOption)?.classList.add('wrong');$('lookFeedback').className='feedback try';$('lookFeedback').textContent='這個外觀不對。它可能只是平移、繞轉或沿錯誤方向翻轉；請逐點對照鏡面。';}});
+    $('hintChoice').addEventListener('click',()=>{lookHints++;$('lookFeedback').className='feedback try';if(current.kind==='clock')$('lookFeedback').textContent=lookHints===1?'提示：分別追蹤時針與分針的尖端；每個尖端都沿垂直鏡面的方向跨到另一側。':'再比較兩根指針尖端到鏡面的最短距離。';else if(current.kind==='text'||current.kind==='letter')$('lookFeedback').textContent=lookHints===1?'提示：不是只交換順序，每一個筆畫本身都要跟著鏡射。':'挑一個筆畫端點，沿垂直鏡面的方向找另一側等距的位置。';else $('lookFeedback').textContent=lookHints===1?'提示：整個顯示圖形都要鏡射，不是重新排列成另一個正常數字。':'逐段比較每一筆或每一個亮起的線段。';});
+    function drawPoint(e){const svg=$('drawBoard'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y];}
+    function distance(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1]);}
+    $('drawBoard').addEventListener('pointerdown',e=>{if(current.kind!=='arrow'||lookPassed||drawSegments.length>=expectedPoints().length-1)return;const p=drawPoint(e);drawing=true;drawStart=p;$('drawBoard').setPointerCapture(e.pointerId);$('draftLine').classList.remove('hidden');$('draftLine').setAttribute('x1',p[0]);$('draftLine').setAttribute('y1',p[1]);$('draftLine').setAttribute('x2',p[0]);$('draftLine').setAttribute('y2',p[1]);});
+    $('drawBoard').addEventListener('pointermove',e=>{if(!drawing)return;const p=drawPoint(e);$('draftLine').setAttribute('x2',p[0]);$('draftLine').setAttribute('y2',p[1]);});
+    $('drawBoard').addEventListener('pointerup',e=>{if(!drawing)return;drawing=false;$('draftLine').classList.add('hidden');$('drawBoard').releasePointerCapture(e.pointerId);const end=drawPoint(e),pts=expectedPoints(),i=drawSegments.length,es=pts[i],ee=pts[i+1],startOK=distance(drawStart,es)<=30,endOK=distance(end,ee)<=34;if(startOK&&endOK){drawSegments.push([es,ee]);clearHint();$('lookFeedback').className='feedback ok';$('lookFeedback').textContent=`第 ${i+1} 段正確，接著畫下一段。`;updateDrawUI();if(drawSegments.length===pts.length-1){lookPassed=true;$('lookFeedback').textContent='所有線段與轉折點正確，箭頭尖端已自動補上。';setTimeout(showSummary,700);}}else{lookErrors++;const{u,n}=mirrorVectors(),dx=end[0]-ee[0],dy=end[1]-ee[1],alongErr=Math.abs(dx*u.x+dy*u.y),normalErr=Math.abs(dx*n.x+dy*n.y);$('lookFeedback').className='feedback try';$('lookFeedback').textContent=alongErr>normalErr?'這個端點沿著鏡面的方向偏掉了；請先找原端點到鏡面的最短垂線。':'方向接近了，再比較端點到鏡面的垂直距離。';}});
+    $('hintLook').addEventListener('click',()=>{lookHints++;const pts=expectedPoints(),i=Math.min(drawSegments.length,pts.length-2),sourcePoint=current.points[i+1],sourceGlobal=[sourcePos.x+sourcePoint[0],sourcePos.y+sourcePoint[1]],target=pts[i+1],start=pts[i];if(lookHints%3===1){$('hintLayer').innerHTML=`<line class="construction-guide" x1="${sourceGlobal[0]}" y1="${sourceGlobal[1]}" x2="${target[0]}" y2="${target[1]}"/>`;$('lookFeedback').textContent='提示：橘色虛線連接同一個點，沿垂直鏡面的方向找位置。';}else if(lookHints%3===2){$('hintLayer').innerHTML=`<circle class="target-hint" cx="${start[0]}" cy="${start[1]}" r="18"/><circle class="target-hint" cx="${target[0]}" cy="${target[1]}" r="18"/>`;$('lookFeedback').textContent='提示：從第一個淡橘色區域畫到第二個淡橘色區域。';}else{$('hintLayer').innerHTML=`<line class="construction-guide" x1="${start[0]}" y1="${start[1]}" x2="${target[0]}" y2="${target[1]}"/>`;$('lookFeedback').textContent='示範線顯示這一段的方向；請沿著它親手完成。';}$('lookFeedback').className='feedback try';});
+    $('undoLine').addEventListener('click',()=>{if(drawSegments.length){drawSegments.pop();lookPassed=false;clearHint();$('lookFeedback').textContent='已回到上一段。';$('lookFeedback').className='feedback';updateDrawUI();}});
+    $('clearLines').addEventListener('click',()=>{drawSegments=[];lookPassed=false;clearHint();$('lookFeedback').textContent='已清除，從第一段重新開始。';$('lookFeedback').className='feedback';updateDrawUI();});
+    function showSummary(){setProgress('summary');resetWhy();$('lookStage').classList.add('hidden');$('summaryStage').classList.remove('hidden');$('placeResult').textContent=placeHints?`使用 ${placeHints} 次提示後完成`:'未使用提示完成';$('lookResult').textContent=lookHints?`使用 ${lookHints} 次提示、修正 ${lookErrors} 次後完成`:(lookErrors?`未使用提示，修正 ${lookErrors} 次後完成`:'未使用提示完成');}
+    const whyViews={
+      vertical:{mirror:[450,55,450,425],u:[450,240,450,120],v:[450,240,570,240],uLabel:[465,130],vLabel:[555,225],p:[330,160,'P(−3, 2)',310,140],q:[570,160,'P′(3, 2)',585,140],global:'全域座標：(x, y) → (−x, y)',text:'直鏡與 y 軸重合，所以 x 正負改變、y 保持不變。'},
+      horizontal:{mirror:[90,240,810,240],u:[450,240,570,240],v:[450,240,450,120],uLabel:[555,225],vLabel:[465,130],p:[330,160,'P(−3, 2)',300,140],q:[330,320,'P′(−3, −2)',345,345],global:'全域座標：(x, y) → (x, −y)',text:'橫鏡與 x 軸重合，所以 x 保持不變、y 正負改變。'},
+      diagonal:{mirror:[270,420,630,60],u:[450,240,535,155],v:[450,240,535,325],uLabel:[540,150],vLabel:[540,340],p:[330,160,'P(−3, 2)',295,140],q:[530,360,'P′(2, −3)',550,385],global:'全域座標：(x, y) → (y, x)',text:'鏡面在 y = x 時，兩個座標互換；不能只套用「某一軸變負號」。'},
+      diagOther:{mirror:[270,60,630,420],u:[450,240,535,325],v:[450,240,535,155],uLabel:[540,340],vLabel:[540,150],p:[330,160,'P(−3, 2)',285,145],q:[370,120,'P′(−2, 3)',390,105],global:'全域座標：(x, y) → (−y, −x)',text:'鏡面在 y = −x 時，兩個座標互換後再改變正負；自然科上仍是沿垂直鏡面的方向跨到另一側等距處。'}
+    };
+    function setSvgLine(id,values){const el=$(id);['x1','y1','x2','y2'].forEach((key,i)=>el.setAttribute(key,values[i]));}
+    function renderWhy(mode){
+      const view=whyViews[mode];
+      document.querySelectorAll('.why-mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+      setSvgLine('whyMirror',view.mirror);setSvgLine('whyU',view.u);setSvgLine('whyV',view.v);
+      $('whyULabel').setAttribute('x',view.uLabel[0]);$('whyULabel').setAttribute('y',view.uLabel[1]);
+      $('whyVLabel').setAttribute('x',view.vLabel[0]);$('whyVLabel').setAttribute('y',view.vLabel[1]);
+      const [px,py,pText,ptx,pty]=view.p,[qx,qy,qText,qtx,qty]=view.q;
+      $('whyP').setAttribute('cx',px);$('whyP').setAttribute('cy',py);$('whyPLabel').setAttribute('x',ptx);$('whyPLabel').setAttribute('y',pty);$('whyPLabel').textContent=pText;
+      $('whyImage').setAttribute('cx',qx);$('whyImage').setAttribute('cy',qy);$('whyImageLabel').setAttribute('x',qtx);$('whyImageLabel').setAttribute('y',qty);$('whyImageLabel').textContent=qText;
+      $('whyGlobal').textContent=view.global;$('whyExplanation').textContent=view.text;
+    }
+    $('whyBtn').addEventListener('click',()=>{const opening=$('whyPanel').classList.contains('hidden');$('whyPanel').classList.toggle('hidden',!opening);$('whyBtn').setAttribute('aria-expanded',String(opening));if(opening)renderWhy('vertical');});
+    $('whyModes').addEventListener('click',e=>{const button=e.target.closest('.why-mode');if(button)renderWhy(button.dataset.mode);});
+    $('nextBtn').addEventListener('click',()=>{if(current.custom){showChooser();return;}const items=library[kind],i=(items.indexOf(current)+1)%items.length;start(items[i]);});
+  </script>
+</body>
+</html>

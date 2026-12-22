@@ -1,0 +1,15 @@
+:root{color-scheme:dark;--bg:#142e40;--ink:#f2eddf;--muted:#cad9dc;--line:#8199a67a;--a:#a6e4e0;--b:#efb99c;--navy:#d2e5e8;--mint:#284953;--cream:#3b4051}
+body{background:linear-gradient(100deg,#112b3cba,#12283c75),url(room-scenery.webp) center/cover fixed;color:var(--ink)}
+main{max-width:1330px}.classroom-entry{display:flex;align-items:center;justify-content:space-between;padding:5px 8px 18px;gap:20px;color:#d0e7e5}.classroom-entry a{color:#c8ece5;padding:8px 0;min-height:44px}.classroom-entry span{font-size:.85rem;letter-spacing:.12em}
+.hero{padding:24px 26px;min-height:250px;align-items:center;background:#132d40b8;border:1px solid #8199a677;border-radius:25px;backdrop-filter:blur(8px)}
+.hero h1{color:#f1e9d9}.hero p,.intro{color:#d0dedd}.hero-wave{position:relative;min-width:280px;min-height:230px;color:transparent!important;background:url(room-piano.webp) center/contain no-repeat}.hero-wave span{visibility:hidden}
+.toolbar,.status,.live-controls,.panel,.insight,.piano-strip,.tabs{background:#183649e8;color:#e9efea;border-color:#839ca477;backdrop-filter:blur(8px)}
+.panel.original,.panel.melody,.panel.sound-a,.panel.sound-b{background:#183649ed}.tabs{border-radius:18px;padding:8px;border:1px solid #839ca477}
+.tabs button,.tabs button[aria-selected="false"]{color:#e4ece4;background:transparent}.tabs button[aria-selected="true"]{color:#192e39;background:#c1e8df;border-color:#e4e2c3;border-radius:12px}
+.section-head{padding:18px;border:1px solid #8199a655;border-radius:20px;background:#163247ce}.section-head p,.panel p,.muted,.hint p{color:#c5d7da}
+button,input,select{color-scheme:dark}button,select,input[type=number]{background:#244457;color:#edf0e5;border-color:#90a5a6}button:hover{background:#32576a;color:#f5e8c7}button.play,.play{background:#b9e2d7;color:#193743}
+.panel h2,.panel h3,h2,h3,.volume output{color:#e8e7db}.bar,.note-chip,.note-tag{background:#2d4d5a;color:#edf0dd}
+figure{background:#edf3f2;border-radius:16px;padding:10px;color:#25434c}figcaption{color:#27444e}canvas{background:#edf3f2;border-radius:12px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f2d08a;outline-offset:4px}
+@media(max-width:650px){main{padding:12px}.hero{padding:18px;min-height:0}.hero-wave{min-width:160px;min-height:170px}.classroom-entry{padding-bottom:10px}.section-head{padding:14px}}
+.stop{background:#344958;color:#f4e4cf}.badge,.b .badge{background:#2f4757;color:#f2dfc8}.piece-picker [aria-pressed=true]{background:#e8d6a1;color:#253644;border-color:#dcc49a}.play:hover{background:#cde9df;color:#1d3b43}

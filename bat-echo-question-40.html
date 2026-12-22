@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>第40題｜蝙蝠與障礙物動態解題</title>
+  <style>
+    :root{color-scheme:light dark;--bg:light-dark(#edf5f8,#0b1722);--panel:light-dark(#fff,#142533);--ink:light-dark(#14283a,#edf7fb);--muted:light-dark(#4c6677,#b9ced9);--line:light-dark(#c5d7e0,#365064);--blue:#1677a8;--cyan:#2db8c5;--orange:#e57d28;--pink:#d94686;--green:#228568;--soft:light-dark(#e8f5f7,#1a3844)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}button{font:inherit}main{width:min(100%,980px);margin:auto;padding:clamp(16px,4vw,34px)}h1{font-size:clamp(1.55rem,4vw,2.45rem);line-height:1.2;margin:0 0 8px;letter-spacing:-.025em}.lead{margin:0 0 20px;color:var(--muted)}.facts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.fact{padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-weight:700}.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 16px 45px #0e324415}.stage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 18px 10px}.stage-name{margin:0;font-size:1.12rem}.stage-note{margin:3px 0 0;color:var(--muted)}.clock{font-variant-numeric:tabular-nums;font-weight:800;color:var(--blue);white-space:nowrap}.scene-wrap{position:relative;padding:0 12px}.scene{display:block;width:100%;height:auto;min-height:270px}.controls{display:flex;gap:10px;flex-wrap:wrap;padding:14px 18px 18px;border-top:1px solid var(--line)}button{min-height:46px;padding:9px 17px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-weight:750;cursor:pointer}button.primary{background:#143f59;color:#fff;border-color:#143f59}button:hover{border-color:var(--cyan)}button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}button:disabled{opacity:.48;cursor:not-allowed}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.moment{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:left;min-height:88px}.moment[aria-current=true]{border-color:var(--orange);box-shadow:inset 0 0 0 2px var(--orange)}.moment b{display:block;color:var(--orange);margin-bottom:3px}.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.value{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.value span{display:block;color:var(--muted);font-size:.9rem}.value strong{display:block;font-size:clamp(1.25rem,3vw,1.75rem);font-variant-numeric:tabular-nums}.explain{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}.explain h2{font-size:1.24rem;margin:0 0 8px}.equation{font:700 clamp(1.08rem,2.7vw,1.35rem)/1.5 Georgia,"Noto Serif TC",serif;padding:10px 12px;background:var(--soft);border-radius:10px;overflow-wrap:anywhere}.meaning{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.meaning div{border-left:5px solid var(--blue);padding:8px 10px;background:var(--soft);border-radius:8px}.meaning div:nth-child(2){border-color:var(--orange)}.meaning div:nth-child(3){border-color:var(--pink)}.meaning b{display:block}.boundary{color:var(--muted);font-size:.91rem;margin-bottom:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:700px){.stage-head{display:block}.clock{display:block;margin-top:8px}.timeline{grid-template-columns:1fr 1fr}.readout,.meaning{grid-template-columns:1fr}.scene{min-height:230px}.controls button{flex:1 1 120px}}
+    @media(max-width:430px){main{padding-inline:10px}.timeline{grid-template-columns:1fr}.moment{min-height:0}.scene-wrap{padding:0}.stage{border-radius:14px}.facts{font-size:.91rem}}
+    @media(prefers-reduced-motion:reduce){.primary{transition:none}}
+  </style>
+</head>
+<body>
+<main>
+  <h1>第40題｜蝙蝠、回聲與障礙物</h1>
+  <p class="lead">先看清楚三段路徑：聲波去程、回聲追上蝙蝠，以及收到回聲後的0.1秒反應時間。</p>
+  <div class="facts" aria-label="題目已知資訊">
+    <span class="fact">聲速 360 m/s</span><span class="fact">蝙蝠 40 m/s</span><span class="fact">反應 0.1 s</span><span class="fact">臨界起點 5 m</span>
+  </div>
+
+  <section class="stage" aria-labelledby="stage-title">
+    <div class="stage-head"><div><h2 class="stage-name" id="stage-title">準備發出聲音</h2><p class="stage-note" id="stage-note">蝙蝠離障礙物5公尺。</p></div><output class="clock" id="clock">0.000 s</output></div>
+    <div class="scene-wrap">
+      <svg class="scene" id="scene" viewBox="0 0 960 390" role="img" aria-labelledby="scene-title scene-desc">
+        <title id="scene-title">蝙蝠發聲、回聲返回與反應時間的動態路徑</title>
+        <desc id="scene-desc">蝙蝠從距離障礙物五公尺處向右飛，聲波先抵達障礙物再返回移動中的蝙蝠。收到回聲時剩四公尺，之後蝙蝠在零點一秒反應時間內前進四公尺。</desc>
+        <defs>
+          <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#1677a8"/></marker>
+          <marker id="arrow-pink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#d94686"/></marker>
+        </defs>
+        <rect x="45" y="42" width="870" height="280" rx="18" fill="none" stroke="currentColor" opacity=".08"/>
+        <line x1="80" y1="270" x2="880" y2="270" stroke="currentColor" stroke-width="3" opacity=".55"/>
+        <rect x="862" y="72" width="20" height="210" rx="4" fill="#617989"/><path d="M850 72h44M850 282h44" stroke="#617989" stroke-width="6"/>
+        <text x="872" y="53" text-anchor="middle" font-size="19" fill="currentColor">障礙物</text>
+        <g id="meters" font-size="15" fill="currentColor" opacity=".7"></g>
+        <path id="out-path" d="M142 180 L872 180" fill="none" stroke="#1677a8" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-blue)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0"/>
+        <path id="back-path" d="M872 205 L288 205" fill="none" stroke="#d94686" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-pink)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" opacity="0"/>
+        <text id="out-label" x="500" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#1677a8" opacity="0">聲波去程 5 m</text>
+        <text id="back-label" x="580" y="235" text-anchor="middle" font-size="18" font-weight="700" fill="#d94686" opacity="0">回程 4 m</text>
+        <g id="bat" transform="translate(142 270)">
+          <path d="M-5-10C-20-32-48-34-64-15c16-3 25 4 31 17 8-7 17-3 22 9 3-7 6-10 11-11Z" fill="#243e57"/>
+          <path d="M5-10C20-32 48-34 64-15 48-18 39-11 33 2 25-5 16-1 11 11 8 4 5 1 0 0Z" fill="#243e57"/>
+          <ellipse cx="0" cy="-3" rx="11" ry="19" fill="#243e57"/>
+          <path d="M-9-17-5-29 0-18 5-29 9-17Z" fill="#243e57"/>
+          <circle cx="-4" cy="-8" r="2.2" fill="#fff"/><circle cx="4" cy="-8" r="2.2" fill="#fff"/>
+        </g>
+        <line id="remaining" x1="142" y1="320" x2="872" y2="320" stroke="#e57d28" stroke-width="4"/>
+        <line id="remain-left" x1="142" y1="309" x2="142" y2="331" stroke="#e57d28" stroke-width="4"/><line x1="872" y1="309" x2="872" y2="331" stroke="#e57d28" stroke-width="4"/>
+        <text id="distance-label" x="507" y="352" text-anchor="middle" font-size="20" font-weight="800" fill="#e57d28">起始距離 5.0 m</text>
+        <circle id="echo-hit" cx="142" cy="180" r="10" fill="#fff" stroke="#d94686" stroke-width="5" opacity="0"/>
+      </svg>
+    </div>
+    <div class="controls">
+      <button class="primary" id="play">播放</button><button id="pause" disabled>暫停</button><button id="previous">上一段</button><button id="next">下一段</button><button id="restart">從頭觀看</button>
+    </div>
+  </section>
+
+  <div class="timeline" aria-label="動畫階段">
+    <button class="moment" data-step="0" aria-current="true"><b>0｜發聲</b>起始距離5公尺</button>
+    <button class="moment" data-step="1"><b>1｜到牆</b>聲波完成去程</button>
+    <button class="moment" data-step="2"><b>2｜收到回聲</b>蝙蝠已前進1公尺</button>
+    <button class="moment" data-step="3"><b>3｜反應完成</b>再前進4公尺</button>
+  </div>
+
+  <div class="readout" aria-live="polite">
+    <div class="value"><span>蝙蝠累計前進</span><strong id="bat-distance">0.0 m</strong></div>
+    <div class="value"><span>聲波累計路程</span><strong id="sound-distance">0.0 m</strong></div>
+    <div class="value"><span>蝙蝠離障礙物</span><strong id="gap-distance">5.0 m</strong></div>
+  </div>
+
+  <section class="explain">
+    <h2>第40題專用整理</h2>
+    <p>收到回聲時必須至少還有反應距離：</p>
+    <div class="equation">反應距離＝40 × 0.1＝4 m</div>
+    <p>在臨界情況中，聲波往返時間是0.025秒：</p>
+    <div class="equation">蝙蝠等待時走 40 × 0.025＝1 m<br>起始距離＝1 m＋4 m＝5 m</div>
+    <div class="meaning"><div><b>5 m</b>蝙蝠發聲時的起始距離</div><div><b>1 m＋4 m</b>蝙蝠到反應完成的總路程</div><div><b>5 m＋4 m＝9 m</b>聲波的往返總路程</div></div>
+    <p class="boundary">考題採用理想化的臨界模型：反應完成後可立刻轉向或停止；真實飛行仍需額外安全距離。</p>
+  </section>
+  <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+</main>
+<script>
+(()=>{
+  const total=.125, outbound=5/360, echo=.025, playbackRate=.025, startX=142, wallX=872, echoX=288;
+  const bat=document.getElementById('bat'), out=document.getElementById('out-path'), back=document.getElementById('back-path'), hit=document.getElementById('echo-hit');
+  const remaining=document.getElementById('remaining'), remainLeft=document.getElementById('remain-left'), distanceLabel=document.getElementById('distance-label');
+  const title=document.getElementById('stage-title'), note=document.getElementById('stage-note'), clock=document.getElementById('clock'), status=document.getElementById('status');
+  const batRead=document.getElementById('bat-distance'), soundRead=document.getElementById('sound-distance'), gapRead=document.getElementById('gap-distance');
+  const play=document.getElementById('play'), pause=document.getElementById('pause');
+  const steps=[0,outbound,echo,total]; let time=0,playing=false,last=0,raf=0;
+  const labels=[
+    ['準備發出聲音','蝙蝠離障礙物5公尺。'],
+    ['回聲正在返回','聲波已完成5公尺去程，現在返回並追向蝙蝠。'],
+    ['蝙蝠收到回聲','聲波共走9公尺；蝙蝠已前進1公尺，還剩4公尺。'],
+    ['0.1秒反應完成','蝙蝠再前進4公尺，來到考題設定的臨界位置。']
+  ];
+  const meters=document.getElementById('meters');
+  for(let i=0;i<=5;i++){const x=startX+(wallX-startX)*i/5;meters.insertAdjacentHTML('beforeend',`<line x1="${x}" y1="264" x2="${x}" y2="279" stroke="currentColor" stroke-width="2"/><text x="${x}" y="301" text-anchor="middle">${i} m</text>`)}
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function metrics(t){
+    const batM=clamp(40*t,0,5), gap=5-batM;
+    let sound=0;
+    if(t<=outbound)sound=360*t;else if(t<=echo)sound=5+360*(t-outbound);else sound=9;
+    return{batM,gap,sound};
+  }
+  function stepAt(t){if(t>=total-.00001)return 3;if(t>=echo-.00001)return 2;if(t>=outbound-.00001)return 1;return 0}
+  function render(){
+    const m=metrics(time), sx=startX+(wallX-startX)*(m.batM/5);
+    bat.setAttribute('transform',`translate(${sx} 270)`);
+    const outP=clamp(time/outbound,0,1), backP=clamp((time-outbound)/(echo-outbound),0,1);
+    out.style.strokeDashoffset=String(1-outP);back.style.strokeDashoffset=String(1-backP);out.style.opacity=outP>0?'1':'0';back.style.opacity=backP>0?'1':'0';
+    document.getElementById('out-label').setAttribute('opacity',outP>=1?1:0);document.getElementById('back-label').setAttribute('opacity',backP>=1?1:0);
+    hit.setAttribute('cx',sx);hit.setAttribute('opacity',time>=echo&&time<echo+.012?1:0);
+    remaining.setAttribute('x1',sx);remainLeft.setAttribute('x1',sx);remainLeft.setAttribute('x2',sx);
+    distanceLabel.setAttribute('x',(sx+wallX)/2);distanceLabel.textContent=time<echo?`目前剩餘 ${m.gap.toFixed(1)} m`:time<total?'收到回聲時剩餘 4.0 m':'臨界位置 0 m';
+    batRead.textContent=`${m.batM.toFixed(1)} m`;soundRead.textContent=`${m.sound.toFixed(1)} m`;gapRead.textContent=`${m.gap.toFixed(1)} m`;clock.textContent=`${time.toFixed(3)} s`;
+    const s=stepAt(time);title.textContent=labels[s][0];note.textContent=labels[s][1];
+    document.querySelectorAll('.moment').forEach((el,i)=>el.setAttribute('aria-current',i===s));
+  }
+  function stop(message){playing=false;cancelAnimationFrame(raf);play.disabled=false;pause.disabled=true;if(message){status.textContent=message}}
+  function frame(now){if(!playing)return;const dt=Math.min((now-last)/1000,.03);last=now;time=Math.min(total,time+dt*playbackRate);render();if(time>=total)stop('動畫完成：蝙蝠等待回聲時前進1公尺，反應期間再前進4公尺。');else raf=requestAnimationFrame(frame)}
+  play.onclick=()=>{if(time>=total)time=0;playing=true;last=performance.now();play.disabled=true;pause.disabled=false;status.textContent='動畫播放中。';raf=requestAnimationFrame(frame)};
+  pause.onclick=()=>stop('動畫已暫停。');
+  document.getElementById('restart').onclick=()=>{stop('已回到發聲前。');time=0;render()};
+  document.getElementById('next').onclick=()=>{stop();const i=steps.findIndex(x=>x>time+.00001);time=i<0?total:steps[i];render();status.textContent=labels[stepAt(time)][1]};
+  document.getElementById('previous').onclick=()=>{stop();let target=0;for(const x of steps){if(x<time-.00001)target=x}time=target;render();status.textContent=labels[stepAt(time)][1]};
+  document.querySelectorAll('.moment').forEach((el,i)=>el.onclick=()=>{stop();time=steps[i];render();status.textContent=labels[i][1]});
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){play.textContent='播放（慢速）'}
+  render();
+})();
+</script>
+</body>
+</html>

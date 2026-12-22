@@ -1,0 +1,781 @@
+{
+  "version": 1,
+  "sampleRate": 44100,
+  "instruments": {
+    "piano": {
+      "name": "鋼琴",
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Piano_Other/piano/Piano.mf.C5.aiff",
+      "source": "https://theremin.music.uiowa.edu/MIS.html",
+      "credit": "University of Iowa Musical Instrument Samples / Lawrence Fritts；個別演奏者未列名",
+      "license": "來源允許下載並用於任何專案，無限制",
+      "licenseUrl": "https://theremin.music.uiowa.edu/MIS.html",
+      "measuredSourceHz": 524.99,
+      "rootMidi": 72,
+      "frequency": 523.251130601,
+      "changes": "裁切單音、轉單聲道44.1kHz；微調至C5基準；等RMS與短淡入淡出。",
+      "file": "piano.wav",
+      "duration": 2.2575,
+      "rms": 0.12127075146741326,
+      "peak": 0.7999999999999999,
+      "sha256": "d5a15a5064557d199e3d9bae9bc18e759e3e850cccc53bb6464b65531435ab2a"
+    },
+    "violin": {
+      "name": "小提琴",
+      "url": "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C5_p.wav",
+      "source": "https://github.com/sgossner/VSCO-2-CE",
+      "credit": "Versilian Studios / Sam Gossner & Simon Dalzell；Sample Cutting: Elan Hickler",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "measuredSourceHz": 523.48,
+      "rootMidi": 72,
+      "frequency": 523.251130601,
+      "changes": "裁切單音、轉單聲道44.1kHz；微調至C5基準；等RMS與短淡入淡出。",
+      "file": "violin.wav",
+      "duration": 3.0013,
+      "rms": 0.12127075146741327,
+      "peak": 0.2981570075978944,
+      "sha256": "5f0b08477af087ab7bfbc075fe0b87aa04e8b2cc0d4aba2563c49fff38f9f495"
+    },
+    "cello": {
+      "name": "大提琴",
+      "url": "https://theremin.music.uiowa.edu/sound%20files/MIS/Strings/cello/Cello.arco.mf.sulA.C5Ab5.aiff",
+      "source": "https://theremin.music.uiowa.edu/MIS.html",
+      "credit": "University of Iowa Musical Instrument Samples / Lawrence Fritts；個別演奏者未列名",
+      "license": "來源允許下載並用於任何專案，無限制",
+      "licenseUrl": "https://theremin.music.uiowa.edu/MIS.html",
+      "measuredSourceHz": 534.22,
+      "rootMidi": 72,
+      "frequency": 523.251130601,
+      "changes": "裁切單音、轉單聲道44.1kHz；微調至C5基準；等RMS與短淡入淡出。",
+      "file": "cello.wav",
+      "duration": 1.5212,
+      "rms": 0.12127075146741324,
+      "peak": 0.385693490639842,
+      "sha256": "ea481a479e8af05ef8be842642314bbde346a6eb14aca13045d8ca53abb0e404"
+    },
+    "recorder": {
+      "name": "直笛",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Edge-blown%20Aerophones/Baroque%20Alto%20Recorder/Sustain/AltRecorder_Sus_C4_rr1_Main.wav",
+      "source": "https://github.com/sgossner/VCSL",
+      "credit": "Versilian Studios / VCSL；Baroque Alto Recorder，個別演奏者未列名",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "measuredSourceHz": 524.99,
+      "rootMidi": 72,
+      "frequency": 523.251130601,
+      "changes": "裁切單音、轉單聲道44.1kHz；微調至C5基準；等RMS與短淡入淡出。",
+      "file": "recorder.wav",
+      "duration": 3.01,
+      "rms": 0.12127075146741326,
+      "peak": 0.1988857269697341,
+      "sha256": "074a97d666d349db30d2288cfd27ca60042eeccf256f4190345fd8cee4dfbea8"
+    }
+  },
+  "classics": {
+    "canon": {
+      "name": "卡農",
+      "composer": "Johann Pachelbel",
+      "source": "https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Canon_in_D_Major.ogg",
+      "credit": "Kevin MacLeod",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "excerptStart": 30,
+      "changes": "擷取原錄音 30–50 秒；轉單聲道44.1kHz，短淡入淡出。",
+      "file": "canon.wav",
+      "duration": 20.0,
+      "rms": 0.07138936064668333,
+      "peak": 0.343189537525177,
+      "sha256": "dc271c09376aee7566b16c5eb11be87930632610e9cb9b7598d737fa373a47ee",
+      "melody": {
+        "notes": [
+          [
+            0.0,
+            74,
+            2.0
+          ],
+          [
+            2.0,
+            73,
+            2.0
+          ],
+          [
+            4.0,
+            71,
+            2.0
+          ],
+          [
+            6.0,
+            69,
+            2.0
+          ],
+          [
+            8.0,
+            67,
+            2.0
+          ],
+          [
+            10.0,
+            66,
+            2.0
+          ],
+          [
+            12.0,
+            67,
+            2.0
+          ],
+          [
+            14.0,
+            71,
+            2.0
+          ]
+        ],
+        "beats": 16.0,
+        "barBeats": 4.0,
+        "bpm": 96,
+        "bars": 4,
+        "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1700",
+        "sourceMidi": "https://www.mutopiaproject.org/ftp/PachelbelJ/CanonInD/CanonInD.mid",
+        "sourceMidiFile": "CanonInD.mid",
+        "sourceTrack": "1",
+        "credit": "Jim Paterson / mfiles.co.uk；Mutopia 排版維護者 Anonymous",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "changes": "擷取首個有音符位置起四小節；單旋律、固定速度96 BPM；無原曲伴奏。"
+      }
+    },
+    "spring": {
+      "name": "四季・春",
+      "composer": "Antonio Vivaldi",
+      "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_1_Spring_mvt_1_Allegro_-_John_Harrison_violin.oga",
+      "credit": "John Harrison（小提琴）/ Robert Turizziani（指揮）/ Wichita State University Chamber Players",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "excerptStart": 0,
+      "changes": "擷取原錄音 0–20 秒；轉單聲道44.1kHz，短淡入淡出。",
+      "file": "spring.wav",
+      "duration": 20.0,
+      "rms": 0.08116855121084805,
+      "peak": 0.7471314072608948,
+      "sha256": "e3a9e9fae6af800adbfc5a564ee1a977d65291480b420c0e943ccbf12da25295",
+      "melody": {
+        "notes": [
+          [
+            0.0,
+            76,
+            0.5
+          ],
+          [
+            0.5,
+            80,
+            0.5
+          ],
+          [
+            1.0,
+            80,
+            0.5
+          ],
+          [
+            1.5,
+            80,
+            0.5
+          ],
+          [
+            2.0,
+            78,
+            0.25
+          ],
+          [
+            2.25,
+            76,
+            0.25
+          ],
+          [
+            2.5,
+            83,
+            1.5
+          ],
+          [
+            4.0,
+            83,
+            0.25
+          ],
+          [
+            4.25,
+            81,
+            0.25
+          ],
+          [
+            4.5,
+            80,
+            0.5
+          ],
+          [
+            5.0,
+            80,
+            0.5
+          ],
+          [
+            5.5,
+            80,
+            0.5
+          ],
+          [
+            6.0,
+            78,
+            0.25
+          ],
+          [
+            6.25,
+            76,
+            0.25
+          ],
+          [
+            6.5,
+            83,
+            1.5
+          ],
+          [
+            8.0,
+            83,
+            0.25
+          ],
+          [
+            8.25,
+            81,
+            0.25
+          ],
+          [
+            8.5,
+            80,
+            0.5
+          ],
+          [
+            9.0,
+            81,
+            0.25
+          ],
+          [
+            9.25,
+            83,
+            0.25
+          ],
+          [
+            9.5,
+            81,
+            0.5
+          ],
+          [
+            10.0,
+            80,
+            0.5
+          ],
+          [
+            10.5,
+            78,
+            0.5
+          ],
+          [
+            11.0,
+            75,
+            0.5
+          ],
+          [
+            11.5,
+            71,
+            0.5
+          ],
+          [
+            12.0,
+            76,
+            0.5
+          ],
+          [
+            12.5,
+            80,
+            0.5
+          ],
+          [
+            13.0,
+            80,
+            0.5
+          ],
+          [
+            13.5,
+            80,
+            0.5
+          ],
+          [
+            14.0,
+            78,
+            0.25
+          ],
+          [
+            14.25,
+            76,
+            0.25
+          ],
+          [
+            14.5,
+            83,
+            1.5
+          ]
+        ],
+        "beats": 16.0,
+        "barBeats": 4.0,
+        "bpm": 96,
+        "bars": 4,
+        "source": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=VivaldiA",
+        "sourceMidi": "https://www.mutopiaproject.org/ftp/VivaldiA/O8/spring/spring-mids.zip",
+        "sourceMidiFile": "spring-score.mid",
+        "sourceTrack": "solo",
+        "credit": "Mutopia Project；維護者 smailliw（依來源列名）",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "擷取首個有音符位置起四小節；單旋律、固定速度96 BPM；無原曲伴奏。"
+      }
+    },
+    "summer": {
+      "name": "四季・夏",
+      "composer": "Antonio Vivaldi",
+      "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_2_Summer_mvt_1_Allegro_non_molto_-_John_Harrison_violin.oga",
+      "credit": "John Harrison（小提琴）/ Robert Turizziani（指揮）/ Wichita State University Chamber Players",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "excerptStart": 0,
+      "changes": "擷取原錄音 0–20 秒；轉單聲道44.1kHz，短淡入淡出。",
+      "file": "summer.wav",
+      "duration": 20.0,
+      "rms": 0.027611075163082716,
+      "peak": 0.16913527250289917,
+      "sha256": "10b2994241027646b0b1c4bb2b546fb6f07a1dfc78287b7647dbcb31b2b4b88a",
+      "melody": {
+        "notes": [
+          [
+            0.0,
+            82,
+            0.5
+          ],
+          [
+            0.5,
+            81,
+            0.5
+          ],
+          [
+            1.5,
+            70,
+            0.5
+          ],
+          [
+            2.0,
+            69,
+            0.5
+          ],
+          [
+            3.0,
+            72,
+            0.25
+          ],
+          [
+            3.25,
+            74,
+            0.25
+          ],
+          [
+            3.5,
+            75,
+            0.5
+          ],
+          [
+            4.5,
+            69,
+            0.25
+          ],
+          [
+            4.75,
+            70,
+            0.25
+          ],
+          [
+            5.0,
+            72,
+            0.5
+          ],
+          [
+            5.5,
+            82,
+            0.5
+          ]
+        ],
+        "beats": 6.0,
+        "barBeats": 1.5,
+        "bpm": 96,
+        "bars": 4,
+        "source": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=VivaldiA",
+        "sourceMidi": "https://www.mutopiaproject.org/ftp/VivaldiA/O8/summer/summer-mids.zip",
+        "sourceMidiFile": "summer-score.mid",
+        "sourceTrack": "solo",
+        "credit": "Mutopia Project；維護者 smailliw（依來源列名）",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "擷取首個有音符位置起四小節；單旋律、固定速度96 BPM；無原曲伴奏。"
+      }
+    },
+    "autumn": {
+      "name": "四季・秋",
+      "composer": "Antonio Vivaldi",
+      "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_3_Autumn_mvt_1_Allegro_-_John_Harrison_violin.oga",
+      "credit": "John Harrison（小提琴）/ Robert Turizziani（指揮）/ Wichita State University Chamber Players",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "excerptStart": 0,
+      "changes": "擷取原錄音 0–20 秒；轉單聲道44.1kHz，短淡入淡出。",
+      "file": "autumn.wav",
+      "duration": 20.0,
+      "rms": 0.06759016828613536,
+      "peak": 0.5806522369384766,
+      "sha256": "2656982e1cb3ba5e8e644bd2d6744315b7116d2fb5738e71e71fd213bd208135",
+      "melody": {
+        "notes": [
+          [
+            0.0,
+            81,
+            0.5
+          ],
+          [
+            0.5,
+            81,
+            0.5
+          ],
+          [
+            1.0,
+            81,
+            0.5
+          ],
+          [
+            1.5,
+            82,
+            0.5
+          ],
+          [
+            2.0,
+            81,
+            1.0
+          ],
+          [
+            3.0,
+            81,
+            0.5
+          ],
+          [
+            3.5,
+            82,
+            0.5
+          ],
+          [
+            4.0,
+            81,
+            0.5
+          ],
+          [
+            4.5,
+            81,
+            0.5
+          ],
+          [
+            5.0,
+            81,
+            0.5
+          ],
+          [
+            5.5,
+            81,
+            0.5
+          ],
+          [
+            6.0,
+            82,
+            1.0
+          ],
+          [
+            7.0,
+            81,
+            0.5
+          ],
+          [
+            7.5,
+            82,
+            0.5
+          ],
+          [
+            8.0,
+            81,
+            0.5
+          ],
+          [
+            8.5,
+            79,
+            0.25
+          ],
+          [
+            8.75,
+            81,
+            0.25
+          ],
+          [
+            9.0,
+            82,
+            0.5
+          ],
+          [
+            9.5,
+            81,
+            0.5
+          ],
+          [
+            10.0,
+            79,
+            1.0
+          ],
+          [
+            12.0,
+            69,
+            0.5
+          ],
+          [
+            12.5,
+            69,
+            0.5
+          ],
+          [
+            13.0,
+            69,
+            0.5
+          ],
+          [
+            13.5,
+            70,
+            0.5
+          ],
+          [
+            14.0,
+            69,
+            1.0
+          ],
+          [
+            15.0,
+            69,
+            0.5
+          ],
+          [
+            15.5,
+            70,
+            0.5
+          ]
+        ],
+        "beats": 16.0,
+        "barBeats": 4.0,
+        "bpm": 96,
+        "bars": 4,
+        "source": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=VivaldiA",
+        "sourceMidi": "https://www.mutopiaproject.org/ftp/VivaldiA/O8/autumn/autumn-mids.zip",
+        "sourceMidiFile": "autumn-score.mid",
+        "sourceTrack": "solo",
+        "credit": "Mutopia Project；維護者 smailliw（依來源列名）",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "擷取首個有音符位置起四小節；單旋律、固定速度96 BPM；無原曲伴奏。"
+      }
+    },
+    "winter": {
+      "name": "四季・冬",
+      "composer": "Antonio Vivaldi",
+      "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_4_Winter_mvt_1_Allegro_non_molto_-_John_Harrison_violin.oga",
+      "credit": "John Harrison（小提琴）/ Robert Turizziani（指揮）/ Wichita State University Chamber Players",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "excerptStart": 0,
+      "changes": "擷取原錄音 0–20 秒；轉單聲道44.1kHz，短淡入淡出。",
+      "file": "winter.wav",
+      "duration": 20.0,
+      "rms": 0.01024303213482892,
+      "peak": 0.09604249894618988,
+      "sha256": "43a9b9eb9eb7113da2b12021516b4cc448897b5aa075c3185ebd29cae53b045f",
+      "melody": {
+        "notes": [
+          [
+            0.0,
+            82,
+            0.5
+          ],
+          [
+            0.5,
+            82,
+            0.5
+          ],
+          [
+            1.0,
+            82,
+            0.5
+          ],
+          [
+            1.5,
+            82,
+            0.5
+          ],
+          [
+            2.0,
+            82,
+            0.5
+          ],
+          [
+            2.5,
+            82,
+            0.5
+          ],
+          [
+            3.0,
+            82,
+            0.5
+          ],
+          [
+            3.5,
+            82,
+            0.5
+          ],
+          [
+            4.0,
+            82,
+            0.5
+          ],
+          [
+            4.5,
+            82,
+            0.5
+          ],
+          [
+            5.0,
+            82,
+            0.5
+          ],
+          [
+            5.5,
+            82,
+            0.5
+          ],
+          [
+            6.0,
+            82,
+            0.5
+          ],
+          [
+            6.5,
+            82,
+            0.5
+          ],
+          [
+            7.0,
+            82,
+            0.5
+          ],
+          [
+            7.5,
+            82,
+            0.5
+          ],
+          [
+            8.0,
+            80,
+            0.5
+          ],
+          [
+            8.5,
+            80,
+            0.5
+          ],
+          [
+            9.0,
+            80,
+            0.5
+          ],
+          [
+            9.5,
+            80,
+            0.5
+          ],
+          [
+            10.0,
+            80,
+            0.5
+          ],
+          [
+            10.5,
+            80,
+            0.5
+          ],
+          [
+            11.0,
+            80,
+            0.5
+          ],
+          [
+            11.5,
+            80,
+            0.5
+          ],
+          [
+            12.0,
+            73,
+            0.5
+          ],
+          [
+            12.5,
+            73,
+            0.5
+          ],
+          [
+            13.0,
+            73,
+            0.5
+          ],
+          [
+            13.5,
+            73,
+            0.5
+          ],
+          [
+            14.0,
+            73,
+            0.5
+          ],
+          [
+            14.5,
+            73,
+            0.5
+          ],
+          [
+            15.0,
+            73,
+            0.5
+          ],
+          [
+            15.5,
+            73,
+            0.5
+          ]
+        ],
+        "beats": 16.0,
+        "barBeats": 4.0,
+        "bpm": 96,
+        "bars": 4,
+        "source": "https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=VivaldiA",
+        "sourceMidi": "https://www.mutopiaproject.org/ftp/VivaldiA/O8/winter/winter-mids.zip",
+        "sourceMidiFile": "winter-score.mid",
+        "sourceTrack": "solo",
+        "credit": "Mutopia Project；維護者 smailliw（依來源列名）",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "擷取首個有音符位置起四小節；單旋律、固定速度96 BPM；無原曲伴奏。"
+      }
+    }
+  }
+}

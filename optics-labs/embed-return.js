@@ -1,0 +1,1 @@
+document.getElementById('return-light').addEventListener('click',e=>{if(window.parent!==window&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();parent.postMessage({type:'optics-return-category'},location.origin);}});

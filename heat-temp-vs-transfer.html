@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>老工坊修復日誌｜熱學三章互動故事</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4efe4;
+      --stage-bg: #fffdf7;
+      --ink: #222a27;
+      --muted: #626b66;
+      --line: #dfd7c6;
+      --action: #ED682D;
+      --action-dark: #c54d17;
+      --left: #c23e24;
+      --left-soft: #fdebe6;
+      --right: #1d736b;
+      --right-soft: #e2f3f0;
+      --heat: #ea8520;
+      --diary: #f8f2e4;
+      --diary-border: #e4d5b7;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #fffdf8 0%, #efe8d8 100%);
+      color: var(--ink);
+      font: 400 15px/1.55 system-ui, -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+    button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    button:focus-visible, summary:focus-visible { outline: 3px solid #215dba; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    .shell {
+      width: min(100%, 1340px);
+      margin: 0 auto;
+      padding: 12px 16px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    /* Story Chapter Ribbon */
+    .story-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 4px 6px;
+    }
+    .story-brand {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #6b4e27;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .story-brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--action);
+      transform: rotate(45deg);
+    }
+    .chapter-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ch-tab {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: rgba(255, 253, 248, 0.85);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all .15s;
+    }
+    .ch-tab:hover { color: var(--ink); border-color: #c2b7a0; }
+    .ch-tab[aria-current="step"] {
+      background: var(--ink);
+      color: #fffdf7;
+      border-color: var(--ink);
+    }
+
+    /* 1. Top Floating Condition Bar */
+    .top-float {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 8px 13px;
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 4px 16px rgba(34, 42, 39, 0.05);
+    }
+    .pill-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      transition: background .15s, border-color .15s;
+    }
+    .pill-btn:hover { background: #f5f0e5; }
+    .pill-btn.is-left-pill { border-color: #ebc2b8; }
+    .pill-btn.is-right-pill { border-color: #b7ddd8; }
+    .pill-btn.is-subtle { border-style: dashed; background: transparent; color: var(--muted); }
+    .pill-btn.is-subtle:hover { color: var(--ink); background: #f5f0e5; }
+    .pill-btn[aria-expanded="true"] {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+      border-style: solid;
+    }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+    /* Floating Popovers (Left/Right settings only) */
+    .popover {
+      position: absolute;
+      top: 110px;
+      left: 16px;
+      width: min(350px, calc(100% - 32px));
+      background: #fffdf9;
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 15px 16px;
+      box-shadow: 0 18px 44px rgba(30, 42, 39, 0.18);
+      z-index: 25;
+      display: grid;
+      gap: 11px;
+    }
+    .pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pop-head h2 { margin: 0; font-size: 14.5px; font-weight: 800; }
+    .close-x {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-weight: 800;
+    }
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .stepper-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .stepper-label { font-size: 13px; font-weight: 700; }
+    .stepper-ctrl { display: inline-flex; align-items: center; gap: 8px; }
+    .step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      background: #faf7f0;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .step-btn:hover:not(:disabled) { background: #ece6d8; }
+    .step-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .step-val { min-width: 60px; text-align: center; font-size: 14.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .opt-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: #faf8f2;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .opt-chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Workspace Grid: Main Stage + Optional Right Charts Sidebar */
+    .workspace-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .workspace-grid.charts-open {
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr);
+    }
+
+    /* 2. Main Story Stage */
+    .stage-wrap {
+      background: var(--stage-bg);
+      border: 1.5px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 10px 30px rgba(34, 42, 39, 0.06);
+      padding: 16px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 440px;
+    }
+
+    .diary-strip {
+      background: var(--diary);
+      border: 1px solid var(--diary-border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+    }
+    .diary-copy { margin: 0; font-size: 13.5px; color: #3d3324; line-height: 1.55; }
+    .diary-copy strong { color: #1e2a27; }
+    .milestone-pill {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: #fff0df;
+      border: 1px solid #f0b880;
+      color: #9b3f07;
+      font-size: 13px;
+      font-weight: 800;
+      animation: popIn .28s ease-out;
+    }
+    .scrub-stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #1e2a27;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .scrub-exit-btn {
+      border: 0;
+      background: rgba(255,255,255,.2);
+      color: #fff;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .canvas-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+      flex: 1;
+    }
+    .side-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 20px;
+      background: #faf7f0;
+      border: 1px solid #ece5d8;
+    }
+    .side-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .side-zone.is-left .side-label { background: var(--left-soft); color: var(--left); }
+    .side-zone.is-right .side-label { background: var(--right-soft); color: var(--right); }
+    .scene-svg { width: 100%; max-width: 440px; height: auto; display: block; }
+
+    .visual-key {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .key-item { display: inline-flex; align-items: center; gap: 6px; }
+    .key-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--left); }
+    .key-block { width: 14px; height: 9px; border-radius: 3px; background: var(--heat); }
+
+    /* Right Sidebar: Interactive Stock-Style Data Charts */
+    .charts-sidebar {
+      background: var(--stage-bg);
+      border: 1.5px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 10px 30px rgba(34, 42, 39, 0.06);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sidebar-head h2 { margin: 0; font-size: 15px; font-weight: 800; }
+    .scrub-hint {
+      font-size: 12px;
+      color: var(--muted);
+      background: #f5f1e7;
+      border-radius: 10px;
+      padding: 7px 10px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .scrub-readout {
+      background: #222a27;
+      color: #fffdf7;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      display: grid;
+      gap: 3px;
+    }
+    .scrub-readout-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: #ffb86c;
+    }
+    .chart-box { display: grid; gap: 5px; }
+    .chart-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      color: var(--ink);
+      font-weight: 800;
+      margin: 0;
+    }
+    .chart-legend { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #faf8f3;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      cursor: ew-resize;
+      touch-action: none;
+      user-select: none;
+    }
+
+    /* 3. Bottom Action Dock */
+    .bottom-dock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+    }
+    .guess-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .guess-chip {
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .guess-chip:hover { background: #faf7f0; }
+    .guess-chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .cta-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .cta-primary {
+      min-width: 210px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(180deg, #f57a42 0%, var(--action) 100%);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: .03em;
+      box-shadow: 0 5px 0 var(--action-dark), 0 10px 22px rgba(237, 104, 45, 0.28);
+      transition: transform .1s, box-shadow .1s, filter .15s;
+    }
+    .cta-primary:hover { filter: brightness(1.04); }
+    .cta-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--action-dark); }
+    .cta-primary.is-secondary {
+      background: #2b3a36;
+      box-shadow: 0 4px 0 #17211e, 0 8px 18px rgba(30, 42, 39, 0.2);
+    }
+    .cta-icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(30, 42, 39, 0.06);
+    }
+    .cta-icon-btn:hover { background: #f3efe6; }
+
+    /* Awakening Conclusion Modal */
+    .modal-shade {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 25, 0.56);
+      backdrop-filter: blur(3px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 40;
+    }
+    .reveal-modal {
+      width: min(540px, 100%);
+      background: #1b2522;
+      color: #faf8f3;
+      border: 2px solid #f08a24;
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+      display: grid;
+      gap: 13px;
+    }
+    .awaken-name {
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 900;
+      letter-spacing: .04em;
+      color: #ffb86c;
+      text-shadow: 2px 3px 0 #0d1311;
+      transform: rotate(-1deg);
+      margin: 0;
+    }
+    .reveal-main { margin: 0; font-size: 1.08rem; line-height: 1.5; font-weight: 700; color: #fff; }
+    .reveal-points { display: grid; gap: 8px; font-size: 13.5px; color: #dce4e0; }
+    .reveal-point { background: rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 9px 12px; }
+    .reveal-point strong { color: #ffd9b8; }
+    .more-box { border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 10px; font-size: 13px; color: #cdd7d2; }
+    .more-box summary { cursor: pointer; font-weight: 700; color: #fff; }
+    .more-box p { margin: 8px 0 0; line-height: 1.65; }
+    .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .modal-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .modal-btn.is-next { border-color: var(--action); background: var(--action); font-weight: 800; }
+
+    .check-bar {
+      font: 600 12px/1.5 ui-monospace, Consolas, monospace;
+      background: #eef4ff;
+      border: 1px dashed #4b74b8;
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: #1c355e;
+    }
+
+    @media (max-width: 980px) {
+      .workspace-grid.charts-open { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .canvas-pair { grid-template-columns: 1fr; gap: 12px; }
+      .stage-wrap { padding: 12px; min-height: 0; }
+      .popover { left: 12px; right: 12px; width: auto; top: 150px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Story Chapter Navigation -->
+    <nav class="story-nav" aria-label="老工坊修復日誌章節">
+      <span class="story-brand"><i class="story-brand-mark" aria-hidden="true"></i>老工坊修復日誌｜熱學篇</span>
+      <div class="chapter-tabs">
+        <button type="button" class="ch-tab" data-ch="1" aria-current="step">第一章・溫差與熱量</button>
+        <button type="button" class="ch-tab" data-ch="2">第二章・比熱容</button>
+        <button type="button" class="ch-tab" data-ch="3">第三章・導熱效率</button>
+        <button type="button" class="ch-tab" data-ch="4">第四章・自由工坊（全解鎖）</button>
+      </div>
+    </nav>
+
+    <!-- 1. Floating Condition Bar -->
+    <header class="top-float" aria-label="條件懸浮控制列">
+      <div class="pill-group">
+        <button type="button" class="pill-btn is-left-pill" id="pill-left" aria-expanded="false" aria-controls="pop-left">
+          <i class="pill-dot" style="background:var(--left)"></i>
+          <span>左組 <span id="pill-left-val">90°C・100g 水・銅橋</span> ▾</span>
+        </button>
+        <button type="button" class="pill-btn is-right-pill" id="pill-right" aria-expanded="false" aria-controls="pop-right">
+          <i class="pill-dot" style="background:var(--right)"></i>
+          <span>右組 <span id="pill-right-val">50°C・1000g 水・銅橋</span> ▾</span>
+        </button>
+      </div>
+      <div class="pill-group">
+        <button type="button" class="pill-btn" id="pill-speed">速度 1×</button>
+        <button type="button" class="pill-btn is-subtle" id="pill-charts" aria-expanded="false" aria-controls="charts-sidebar">數據圖</button>
+      </div>
+    </header>
+
+    <!-- Popover: Left Side -->
+    <aside class="popover" id="pop-left" hidden aria-label="調整左組條件">
+      <div class="pop-head">
+        <h2 style="color:var(--left)">調整左組條件</h2>
+        <button type="button" class="close-x" data-close="pop-left" aria-label="關閉">×</button>
+      </div>
+      <div>
+        <div class="stepper-row" data-ctrl-group="temp-mass">
+          <span class="stepper-label">起始溫度</span>
+          <div class="stepper-ctrl">
+            <button type="button" class="step-btn" data-side="left" data-prop="T0" data-delta="-10">−</button>
+            <span class="step-val" id="val-l-T0">90°C</span>
+            <button type="button" class="step-btn" data-side="left" data-prop="T0" data-delta="10">+</button>
+          </div>
+        </div>
+        <div class="stepper-row" data-ctrl-group="temp-mass">
+          <span class="stepper-label">質量</span>
+          <div class="stepper-ctrl">
+            <button type="button" class="step-btn" data-side="left" data-prop="m" data-delta="-100">−</button>
+            <span class="step-val" id="val-l-m">100 g</span>
+            <button type="button" class="step-btn" data-side="left" data-prop="m" data-delta="100">+</button>
+          </div>
+        </div>
+        <div class="stepper-row" data-ctrl-group="mat">
+          <span class="stepper-label">物質（比熱）</span>
+          <div class="chip-row" data-side="left" data-kind="mat">
+            <button type="button" class="opt-chip" data-val="water">水 (1.0)</button>
+            <button type="button" class="opt-chip" data-val="oil">油 (0.5)</button>
+            <button type="button" class="opt-chip" data-val="iron">鐵 (0.11)</button>
+          </div>
+        </div>
+        <div class="stepper-row" data-ctrl-group="bridge">
+          <span class="stepper-label">導熱橋</span>
+          <div class="chip-row" data-side="left" data-kind="bridge">
+            <button type="button" class="opt-chip" data-val="copper">銅（快）</button>
+            <button type="button" class="opt-chip" data-val="steel">鐵（中）</button>
+            <button type="button" class="opt-chip" data-val="wood">木（慢）</button>
+          </div>
+        </div>
+        <div id="lock-note-left" style="font-size:11.5px;color:var(--muted);padding-top:6px;"></div>
+      </div>
+    </aside>
+
+    <!-- Popover: Right Side -->
+    <aside class="popover" id="pop-right" hidden aria-label="調整右組條件">
+      <div class="pop-head">
+        <h2 style="color:var(--right)">調整右組條件</h2>
+        <button type="button" class="close-x" data-close="pop-right" aria-label="關閉">×</button>
+      </div>
+      <div>
+        <div class="stepper-row" data-ctrl-group="temp-mass">
+          <span class="stepper-label">起始溫度</span>
+          <div class="stepper-ctrl">
+            <button type="button" class="step-btn" data-side="right" data-prop="T0" data-delta="-10">−</button>
+            <span class="step-val" id="val-r-T0">50°C</span>
+            <button type="button" class="step-btn" data-side="right" data-prop="T0" data-delta="10">+</button>
+          </div>
+        </div>
+        <div class="stepper-row" data-ctrl-group="temp-mass">
+          <span class="stepper-label">質量</span>
+          <div class="stepper-ctrl">
+            <button type="button" class="step-btn" data-side="right" data-prop="m" data-delta="-100">−</button>
+            <span class="step-val" id="val-r-m">1000 g</span>
+            <button type="button" class="step-btn" data-side="right" data-prop="m" data-delta="100">+</button>
+          </div>
+        </div>
+        <div class="stepper-row" data-ctrl-group="mat">
+          <span class="stepper-label">物質（比熱）</span>
+          <div class="chip-row" data-side="right" data-kind="mat">
+            <button type="button" class="opt-chip" data-val="water">水 (1.0)</button>
+            <button type="button" class="opt-chip" data-val="oil">油 (0.5)</button>
+            <button type="button" class="opt-chip" data-val="iron">鐵 (0.11)</button>
+          </div>
+        </div>
+        <div class="stepper-row" data-ctrl-group="bridge">
+          <span class="stepper-label">導熱橋</span>
+          <div class="chip-row" data-side="right" data-kind="bridge">
+            <button type="button" class="opt-chip" data-val="copper">銅（快）</button>
+            <button type="button" class="opt-chip" data-val="steel">鐵（中）</button>
+            <button type="button" class="opt-chip" data-val="wood">木（慢）</button>
+          </div>
+        </div>
+        <div id="lock-note-right" style="font-size:11.5px;color:var(--muted);padding-top:6px;"></div>
+      </div>
+    </aside>
+
+    <!-- Workspace: Stage + Right Charts Sidebar -->
+    <div class="workspace-grid" id="workspace-grid">
+      <!-- 2. Main Story Stage -->
+      <main class="stage-wrap">
+        <div class="diary-strip" aria-live="polite">
+          <p class="diary-copy" id="diary-copy"></p>
+          <span class="milestone-pill" id="milestone-pill" hidden></span>
+          <span class="scrub-stage-badge" id="scrub-stage-badge" hidden>
+            <span id="scrub-stage-text">檢視 0.0 秒</span>
+            <button type="button" class="scrub-exit-btn" id="btn-exit-scrub">回最新</button>
+          </span>
+        </div>
+
+        <div class="canvas-pair">
+          <!-- LEFT -->
+          <section class="side-zone is-left" aria-label="左組實驗">
+            <span class="side-label" id="left-label"></span>
+            <svg class="scene-svg" viewBox="0 0 430 278" role="img" aria-label="左組舊物傳熱與累計熱量收集槽">
+              <rect x="22" y="34" width="114" height="122" rx="14" fill="#fff" stroke="#78685c" stroke-width="3"/>
+              <rect id="l-hot-fill" x="26" y="122" width="106" height="30" rx="10" fill="#d94e34"/>
+              <circle cx="32" cy="44" r="2.5" fill="#9a8b7c"/>
+              <circle cx="126" cy="44" r="2.5" fill="#9a8b7c"/>
+              <text id="l-hot-temp" x="79" y="88" text-anchor="middle" font-size="25" font-weight="800" fill="#b8341d">90°C</text>
+              <text id="l-hot-sub" x="79" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5e534a">100g 水</text>
+
+              <rect id="l-bridge-rect" x="136" y="84" width="158" height="24" rx="8" fill="#e9c8a4" stroke="#996432" stroke-width="2.2"/>
+              <g id="l-flow-particles"></g>
+              <text id="l-dt-text" x="215" y="72" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b8341d">溫差 70°C</text>
+              <text id="l-speed-word" x="215" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#626b66">銅橋・準備開始</text>
+
+              <rect x="294" y="34" width="114" height="122" rx="14" fill="#fff" stroke="#5a768c" stroke-width="3"/>
+              <rect id="l-cold-fill" x="298" y="82" width="106" height="70" rx="10" fill="#7cb3dd"/>
+              <text id="l-cold-temp" x="351" y="74" text-anchor="middle" font-size="24" font-weight="800" fill="#1d517d">20.0°C</text>
+              <text x="351" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">500g 冷水桶</text>
+
+              <text x="215" y="190" text-anchor="middle" font-size="13" font-weight="800" fill="#8f4a0c">累計送出的總熱量</text>
+              <rect x="34" y="200" width="362" height="34" rx="10" fill="#efeae0" stroke="#d8d0c0" stroke-width="2"/>
+              <g id="l-heat-tray"></g>
+              <line id="l-target-line" x1="0" y1="196" x2="0" y2="238" stroke="#1d736b" stroke-width="2" stroke-dasharray="4 3" hidden/>
+              <text id="l-heat-caption" x="215" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#626b66">尚未送出</text>
+            </svg>
+          </section>
+
+          <!-- RIGHT -->
+          <section class="side-zone is-right" aria-label="右組實驗">
+            <span class="side-label" id="right-label"></span>
+            <svg class="scene-svg" viewBox="0 0 430 278" role="img" aria-label="右組舊物傳熱與累計熱量收集槽">
+              <rect x="22" y="34" width="114" height="122" rx="14" fill="#fff" stroke="#4f706c" stroke-width="3"/>
+              <rect id="r-hot-fill" x="26" y="48" width="106" height="104" rx="10" fill="#e28d45"/>
+              <circle cx="32" cy="44" r="2.5" fill="#7b9390"/>
+              <circle cx="126" cy="44" r="2.5" fill="#7b9390"/>
+              <text id="r-hot-temp" x="79" y="88" text-anchor="middle" font-size="25" font-weight="800" fill="#174945">50°C</text>
+              <text id="r-hot-sub" x="79" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#233734">1000g 水</text>
+
+              <rect id="r-bridge-rect" x="136" y="84" width="158" height="24" rx="8" fill="#e9c8a4" stroke="#996432" stroke-width="2.2"/>
+              <g id="r-flow-particles"></g>
+              <text id="r-dt-text" x="215" y="72" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d736b">溫差 30°C</text>
+              <text id="r-speed-word" x="215" y="126" text-anchor="middle" font-size="12.5" font-weight="700" fill="#626b66">銅橋・準備開始</text>
+
+              <rect x="294" y="34" width="114" height="122" rx="14" fill="#fff" stroke="#5a768c" stroke-width="3"/>
+              <rect id="r-cold-fill" x="298" y="82" width="106" height="70" rx="10" fill="#7cb3dd"/>
+              <text id="r-cold-temp" x="351" y="74" text-anchor="middle" font-size="24" font-weight="800" fill="#1d517d">20.0°C</text>
+              <text x="351" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">500g 冷水桶</text>
+
+              <text x="215" y="190" text-anchor="middle" font-size="13" font-weight="800" fill="#8f4a0c">累計送出的總熱量</text>
+              <rect x="34" y="200" width="362" height="34" rx="10" fill="#efeae0" stroke="#d8d0c0" stroke-width="2"/>
+              <g id="r-heat-tray"></g>
+              <line id="r-target-line" x1="0" y1="196" x2="0" y2="238" stroke="#1d736b" stroke-width="2" stroke-dasharray="4 3" hidden/>
+              <text id="r-heat-caption" x="215" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#626b66">尚未送出</text>
+            </svg>
+          </section>
+        </div>
+
+        <div class="visual-key">
+          <span class="key-item"><i class="key-dot"></i>橋上光點跑越快 ＝ 此刻傳熱越快</span>
+          <span class="key-item"><i class="key-block"></i>底下橘格疊越長 ＝ 累計送出總熱量越多</span>
+        </div>
+      </main>
+
+      <!-- Right Sidebar: Interactive Data Charts with X-Axis & Stock-Style Scrubbing -->
+      <aside class="charts-sidebar" id="charts-sidebar" hidden aria-label="右側數據圖與時間軸檢視">
+        <div class="sidebar-head">
+          <h2>時間軸數據圖</h2>
+          <button type="button" class="close-x" id="btn-close-charts" aria-label="收合數據圖">×</button>
+        </div>
+
+        <div class="scrub-hint" id="scrub-hint">在圖上<strong>點按或左右拖曳</strong>，就能像股票 App 一樣拉線回看任意秒數，左邊的溫度與橘色熱量條也會同步連動！</div>
+
+        <div class="scrub-readout" id="scrub-readout">
+          <div class="scrub-readout-top">
+            <span id="readout-time">經過時間：0.0 秒</span>
+            <span id="readout-mode" style="font-size:11px;opacity:.85;">即時</span>
+          </div>
+          <div id="readout-left">左組：90.0°C → 20.0°C（ΔT 70.0°C｜0.0 千卡）</div>
+          <div id="readout-right">右組：50.0°C → 20.0°C（ΔT 30.0°C｜0.0 千卡）</div>
+        </div>
+
+        <div class="chart-box">
+          <p class="chart-caption">
+            <span>① 溫差 ΔT（°C）</span>
+            <span class="chart-legend"><span style="color:var(--left)">● 左組</span>　<span style="color:var(--right)">● 右組</span></span>
+          </p>
+          <svg class="chart-svg" id="svg-chart-dt" viewBox="0 0 420 170" role="img" aria-label="溫差隨時間變化折線圖，可拖曳直線檢視任意秒數">
+            <g id="grid-dt"></g>
+            <path id="curve-dt-l" fill="none" stroke="#c23e24" stroke-width="2.6" stroke-linecap="round"/>
+            <path id="curve-dt-r" fill="none" stroke="#1d736b" stroke-width="2.6" stroke-linecap="round"/>
+            <g id="scrub-group-dt">
+              <line id="scrub-line-dt" y1="22" y2="140" stroke="#ED682D" stroke-width="2.4"/>
+              <rect id="scrub-pill-dt" y="2" width="66" height="20" rx="10" fill="#ED682D"/>
+              <text id="scrub-pill-text-dt" y="15.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">◄ 0.0秒 ►</text>
+              <circle id="scrub-dot-dt-l" r="5" fill="#c23e24" stroke="#fff" stroke-width="2"/>
+              <circle id="scrub-dot-dt-r" r="5" fill="#1d736b" stroke="#fff" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="chart-box">
+          <p class="chart-caption">
+            <span>② 累計送出熱量 Q（千卡）</span>
+            <span class="chart-legend">橫軸：經過時間（秒）</span>
+          </p>
+          <svg class="chart-svg" id="svg-chart-q" viewBox="0 0 420 170" role="img" aria-label="累計熱量隨時間變化折線圖，可拖曳直線檢視任意秒數">
+            <g id="grid-q"></g>
+            <path id="curve-q-l" fill="none" stroke="#c23e24" stroke-width="2.6" stroke-linecap="round"/>
+            <path id="curve-q-r" fill="none" stroke="#1d736b" stroke-width="2.6" stroke-linecap="round"/>
+            <circle id="cross-dot" r="5" fill="#ea8520" stroke="#fff" stroke-width="2" hidden/>
+            <g id="scrub-group-q">
+              <line id="scrub-line-q" y1="22" y2="140" stroke="#ED682D" stroke-width="2.4"/>
+              <rect id="scrub-pill-q" y="2" width="66" height="20" rx="10" fill="#ED682D"/>
+              <text id="scrub-pill-text-q" y="15.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">◄ 0.0秒 ►</text>
+              <circle id="scrub-dot-q-l" r="5" fill="#c23e24" stroke="#fff" stroke-width="2"/>
+              <circle id="scrub-dot-q-r" r="5" fill="#1d736b" stroke="#fff" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 3. Bottom Action Dock -->
+    <footer class="bottom-dock">
+      <div class="guess-strip" id="guess-strip">
+        <span id="guess-q"></span>
+        <button type="button" class="guess-chip" data-guess="left" id="guess-a" aria-pressed="false"></button>
+        <button type="button" class="guess-chip" data-guess="right" id="guess-b" aria-pressed="false"></button>
+        <button type="button" class="guess-chip" data-guess="same" id="guess-c" aria-pressed="false" hidden></button>
+      </div>
+
+      <div class="cta-row">
+        <button type="button" class="cta-primary" id="btn-main">開始傳熱</button>
+        <button type="button" class="cta-icon-btn" id="btn-reset" title="重設本章" aria-label="重設本章">↺</button>
+      </div>
+    </footer>
+
+    <div class="check-bar" id="check-bar" hidden></div>
+  </div>
+
+  <!-- Awakening Conclusion Modal -->
+  <div class="modal-shade" id="reveal-modal" hidden>
+    <div class="reveal-modal" role="dialog" aria-modal="true" aria-labelledby="awaken-name">
+      <div style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#f6a97a;" id="reveal-ch-tag"></div>
+      <h2 class="awaken-name" id="awaken-name"></h2>
+      <p class="reveal-main" id="reveal-main"></p>
+      <div class="reveal-points" id="reveal-points"></div>
+      <details class="more-box">
+        <summary>想知道更多（對應課本觀念與公式）</summary>
+        <p id="reveal-more"></p>
+      </details>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn" id="btn-close-reveal">留在本章自己玩</button>
+        <button type="button" class="modal-btn is-next" id="btn-next-ch">前往下一章 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+    const COLD_MASS = 500;
+    const COLD_INIT_T = 20;
+    const MAX_TIME = 25;
+    const TRAY_BLOCKS = 20;
+
+    // Chart coordinate constants (shared by both charts & pointer scrubber)
+    const CW = 420, CH = 170, PAD_L = 42, PAD_R = 14, PAD_T = 26, PAD_B = 30;
+    const PLOT_W = CW - PAD_L - PAD_R;
+    const PLOT_H = CH - PAD_T - PAD_B;
+
+    const MATERIALS = {
+      water: { name: '水', s: 1.0,  label: '水' },
+      oil:   { name: '油', s: 0.5,  label: '油' },
+      iron:  { name: '鐵', s: 0.11, label: '鐵塊' }
+    };
+    const BRIDGES = {
+      copper: { name: '銅橋', k: 50, fill: '#ecc8a0', stroke: '#9b622b' },
+      steel:  { name: '鐵橋', k: 24, fill: '#d6dce0', stroke: '#5c6b75' },
+      wood:   { name: '木橋', k: 9,  fill: '#dec8a8', stroke: '#7e5a34' }
+    };
+
+    const CHAPTERS = {
+      1: {
+        tag: '第一章・溫差與熱量',
+        diary: '<strong>【學徒日誌 #01】</strong>茶房角落挖出一隻焊補過的舊銅壺（90°C・100g 少水）和一口大鐵鍋（50°C・1000g 多水）。師傅問：「比較燙的那一邊，送出的總熱量一定比較多嗎？」',
+        guessQ: '先猜誰最後送出的總熱量多：',
+        guessA: '左邊（90°C 少水）',
+        guessB: '右邊（50°C 多水）',
+        guessC: null,
+        left:  { T0: 90, m: 100,  mat: 'water', bridge: 'copper' },
+        right: { T0: 50, m: 1000, mat: 'water', bridge: 'copper' },
+        allowed: ['temp-mass'],
+        lockNote: '本章固定物質為「水」、導熱橋為「銅」，專心觀察溫度與質量的影響。',
+        awaken: '溫差催快・熱量看總帳',
+        conclusion: '溫差決定熱流「衝得多快」，但累計送出的總熱量還要看「水量」，所以溫度高不等於熱量多。',
+        more: '水放出的熱量為 H = m × s × ΔT（水的比熱 s = 1 cal/(g·°C)）。左邊 90°C 雖然一開始溫差 70°C、流速最快，但水量只有 100g 很快就涼了；右邊 50°C 卻有 1000g，慢慢流也能送出更多總熱量。',
+        showTargetLine: false
+      },
+      2: {
+        tag: '第二章・比熱容',
+        diary: '<strong>【學徒日誌 #02】</strong>同樣燒到 90°C、一樣重 500g 的「老水壺（水）」和「舊鑄鐵塊（鐵）」，用一樣的銅橋接上冷水桶，誰能讓冷水升溫比較多？',
+        guessQ: '同溫（90°C）同重（500g），誰送出熱量多：',
+        guessA: '左邊（500g 熱水）',
+        guessB: '右邊（500g 鑄鐵塊）',
+        guessC: '一樣多',
+        left:  { T0: 90, m: 500, mat: 'water', bridge: 'copper' },
+        right: { T0: 90, m: 500, mat: 'iron',  bridge: 'copper' },
+        allowed: ['mat'],
+        lockNote: '本章固定起始溫度 90°C、質量 500g 與銅橋，專心比較不同物質的比熱。',
+        awaken: '同溫同重・水藏九倍熱',
+        conclusion: '不同物質「儲存熱量的本事（比熱）」差很大：水比鐵難降溫，同樣降一度能放出約九倍的熱量。',
+        more: '水的比熱是 1.0 cal/(g·°C)，鐵只有 0.11 cal/(g·°C)。雖然兩邊起跑溫差都是 70°C、一開始一樣快，但鑄鐵塊稍微放出一點熱溫度就暴跌到 26.9°C；水卻能穩穩輸出 17.5 千卡，把冷水加熱到 55°C！',
+        showTargetLine: false
+      },
+      3: {
+        tag: '第三章・導熱效率',
+        diary: '<strong>【學徒日誌 #03】</strong>兩口一模一樣的 90°C 熱水鍋要導熱到冷水桶，手邊只剩一條修補銅條和一條硬木條。換成導熱慢的木橋，最後能送出的總熱量會變少嗎？',
+        guessQ: '先猜最後兩邊送出的總熱量：',
+        guessA: '銅橋送出比較多',
+        guessB: '木橋送出比較多',
+        guessC: '終點一樣多，只是快慢不同',
+        left:  { T0: 90, m: 500, mat: 'water', bridge: 'copper' },
+        right: { T0: 90, m: 500, mat: 'water', bridge: 'wood' },
+        allowed: ['bridge'],
+        lockNote: '本章固定起始溫度 90°C、質量 500g 與物質「水」，專心比較不同導熱橋的傳熱效率。',
+        awaken: '快慢看材質・終點一樣高',
+        conclusion: '導熱效率只決定「到達平衡要花多久」，不會改變最後能送出的總熱量與平衡溫度。',
+        more: '導熱係數高的銅橋讓熱流像高速公路一樣快，很快把兩邊拉到 55.0°C（總熱量 17.5 千卡）；木橋像鄉間小路走得慢，但只要時間足夠、不散失到空氣，它會走到完全相同的虛線終點！',
+        showTargetLine: true
+      },
+      4: {
+        tag: '第四章・自由工坊（全解鎖）',
+        diary: '<strong>【學徒日誌 #04】</strong>恭喜完成前三關修復！現在工坊所有工具與材料全面解鎖，你可以自由組合溫度、質量、物質與導熱橋，設計自己的對照實驗。',
+        guessQ: '自由實驗模式：調整上方左、右組條件後開始觀察！',
+        guessA: '左邊總熱量較多',
+        guessB: '右邊總熱量較多',
+        guessC: '兩邊一樣多',
+        left:  { T0: 90, m: 300, mat: 'water', bridge: 'copper' },
+        right: { T0: 70, m: 800, mat: 'oil',   bridge: 'steel' },
+        allowed: ['temp-mass', 'mat', 'bridge'],
+        lockNote: '本章已全數解鎖：可自由調整溫度、質量、物質與導熱橋！',
+        awaken: '工坊出師・萬物皆有熱帳',
+        conclusion: '溫差管快慢、導熱橋管效率、質量與比熱共同決定總熱量——拆開看就不會再搞混！',
+        more: '完整熱學關係：瞬間熱流速度正比於「導熱效率 k × 溫差 ΔT」；總傳遞熱量由熱容量「m × s」與溫度變化共同決定（H = m × s × ΔT）。',
+        showTargetLine: false
+      }
+    };
+
+    const config = {
+      chapter: 1,
+      left:  { T0: 90, m: 100,  mat: 'water', bridge: 'copper' },
+      right: { T0: 50, m: 1000, mat: 'water', bridge: 'copper' }
+    };
+
+    const state = {
+      t: 0,
+      running: false,
+      speed: 1,
+      guess: null,
+      milestoneShown: false,
+      crossT: null,
+      crossQ: null,
+      revealedOnce: false,
+      chartsOpen: false,
+      scrubIndex: null, // null = live, number = index in state.history
+      left:  { Th: 90, Tc: 20, Q: 0, rate: 0, phase: 0 },
+      right: { Th: 50, Tc: 20, Q: 0, rate: 0, phase: 0 },
+      history: []
+    };
+
+    const isCheck = new URLSearchParams(location.search).get('check') === '1';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const byId = id => document.getElementById(id);
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function makeSnapshot() {
+      return {
+        t: state.t,
+        lTh: state.left.Th,  lTc: state.left.Tc,  lQ: state.left.Q,  lRate: state.left.rate,  lPhase: state.left.phase,
+        rTh: state.right.Th, rTc: state.right.Tc, rQ: state.right.Q, rRate: state.right.rate, rPhase: state.right.phase,
+        dtL: Math.max(0, state.left.Th - state.left.Tc),
+        dtR: Math.max(0, state.right.Th - state.right.Tc),
+        qL: state.left.Q / 1000,
+        qR: state.right.Q / 1000
+      };
+    }
+
+    function initVisuals() {
+      for (const [id, color] of [['l-flow-particles', '#c23e24'], ['r-flow-particles', '#1d736b']]) {
+        const g = byId(id);
+        g.innerHTML = '';
+        for (let i = 0; i < 6; i++) {
+          const c = document.createElementNS(SVG_NS, 'circle');
+          c.setAttribute('r', '5');
+          c.setAttribute('fill', color);
+          g.appendChild(c);
+        }
+      }
+      for (const id of ['l-heat-tray', 'r-heat-tray']) {
+        const g = byId(id);
+        g.innerHTML = '';
+        const startX = 40, gap = 3, blockW = (350 - gap * (TRAY_BLOCKS - 1)) / TRAY_BLOCKS;
+        for (let i = 0; i < TRAY_BLOCKS; i++) {
+          const bg = document.createElementNS(SVG_NS, 'rect');
+          bg.setAttribute('x', (startX + i * (blockW + gap)).toFixed(1));
+          bg.setAttribute('y', '206');
+          bg.setAttribute('width', blockW.toFixed(1));
+          bg.setAttribute('height', '22');
+          bg.setAttribute('rx', '4');
+          bg.setAttribute('fill', '#e3ddd0');
+          g.appendChild(bg);
+
+          const fg = document.createElementNS(SVG_NS, 'rect');
+          fg.setAttribute('x', (startX + i * (blockW + gap)).toFixed(1));
+          fg.setAttribute('y', '206');
+          fg.setAttribute('width', '0');
+          fg.setAttribute('height', '22');
+          fg.setAttribute('rx', '4');
+          fg.setAttribute('fill', '#ea8520');
+          fg.dataset.maxW = blockW.toFixed(2);
+          fg.dataset.role = 'fill';
+          g.appendChild(fg);
+        }
+      }
+    }
+
+    function computeEq(c) {
+      const Ch = c.m * MATERIALS[c.mat].s;
+      const Cc = COLD_MASS * 1.0;
+      const Teq = (Ch * c.T0 + Cc * COLD_INIT_T) / (Ch + Cc);
+      return { Teq, Qcal: Cc * (Teq - COLD_INIT_T) };
+    }
+
+    function matFillColor(mat, T) {
+      const r = Math.max(0, Math.min(1, (T - 20) / 75));
+      if (mat === 'iron') return `rgb(${Math.round(92 + r * 110)},${Math.round(96 + r * 20)},${Math.round(104 - r * 35)})`;
+      if (mat === 'oil')  return `rgb(${Math.round(212 + r * 28)},${Math.round(178 - r * 42)},${Math.round(78 - r * 35)})`;
+      return `rgb(${Math.round(118 + r * 114)},${Math.round(176 - r * 104)},${Math.round(220 - r * 168)})`;
+    }
+
+    function loadChapter(num) {
+      config.chapter = num;
+      const ch = CHAPTERS[num];
+      config.left  = { T0: ch.left.T0,  m: ch.left.m,  mat: ch.left.mat,  bridge: ch.left.bridge };
+      config.right = { T0: ch.right.T0, m: ch.right.m, mat: ch.right.mat, bridge: ch.right.bridge };
+      state.revealedOnce = false;
+      state.guess = null;
+
+      document.querySelectorAll('.ch-tab').forEach(tab => {
+        if (Number(tab.dataset.ch) === num) tab.setAttribute('aria-current', 'step');
+        else tab.removeAttribute('aria-current');
+      });
+
+      byId('diary-copy').innerHTML = ch.diary;
+      byId('guess-q').textContent = ch.guessQ;
+      byId('guess-a').textContent = ch.guessA;
+      byId('guess-b').textContent = ch.guessB;
+      const gc = byId('guess-c');
+      if (ch.guessC) { gc.textContent = ch.guessC; gc.hidden = false; } else { gc.hidden = true; }
+      document.querySelectorAll('.guess-chip').forEach(b => b.setAttribute('aria-pressed', 'false'));
+
+      closeSettingPopovers();
+      syncControlLabels();
+      resetSim();
+    }
+
+    function syncControlLabels() {
+      const ch = CHAPTERS[config.chapter];
+      const lm = MATERIALS[config.left.mat].name,  lb = BRIDGES[config.left.bridge].name;
+      const rm = MATERIALS[config.right.mat].name, rb = BRIDGES[config.right.bridge].name;
+      if (config.chapter === 1) {
+        byId('pill-left-val').textContent = `${config.left.T0}°C / ${config.left.m}g`;
+        byId('pill-right-val').textContent = `${config.right.T0}°C / ${config.right.m}g`;
+      } else if (config.chapter === 2) {
+        byId('pill-left-val').textContent = `${MATERIALS[config.left.mat].label}（比熱 ${MATERIALS[config.left.mat].s}）`;
+        byId('pill-right-val').textContent = `${MATERIALS[config.right.mat].label}（比熱 ${MATERIALS[config.right.mat].s}）`;
+      } else if (config.chapter === 3) {
+        byId('pill-left-val').textContent = `${lb}（導熱效率）`;
+        byId('pill-right-val').textContent = `${rb}（導熱效率）`;
+      } else {
+        byId('pill-left-val').textContent = `${config.left.T0}°C・${config.left.m}g ${lm}・${lb}`;
+        byId('pill-right-val').textContent = `${config.right.T0}°C・${config.right.m}g ${rm}・${rb}`;
+      }
+
+      document.querySelectorAll('[data-ctrl-group]').forEach(row => {
+        row.hidden = !ch.allowed.includes(row.dataset.ctrlGroup);
+      });
+      byId('lock-note-left').textContent = ch.lockNote;
+      byId('lock-note-right').textContent = ch.lockNote;
+
+      byId('val-l-T0').textContent = `${config.left.T0}°C`;
+      byId('val-l-m').textContent = `${config.left.m} g`;
+      byId('val-r-T0').textContent = `${config.right.T0}°C`;
+      byId('val-r-m').textContent = `${config.right.m} g`;
+      byId('pill-speed').textContent = `速度 ${state.speed}×`;
+
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        const val = config[btn.dataset.side][btn.dataset.prop];
+        const delta = Number(btn.dataset.delta);
+        const min = btn.dataset.prop === 'T0' ? 30 : 100;
+        const max = btn.dataset.prop === 'T0' ? 100 : 1500;
+        btn.disabled = (delta < 0 && val <= min) || (delta > 0 && val >= max);
+      });
+      document.querySelectorAll('.chip-row').forEach(row => {
+        const current = config[row.dataset.side][row.dataset.kind];
+        row.querySelectorAll('.opt-chip').forEach(chip => {
+          chip.setAttribute('aria-pressed', String(chip.dataset.val === current));
+        });
+      });
+    }
+
+    function resetSim() {
+      state.t = 0;
+      state.running = false;
+      state.milestoneShown = false;
+      state.crossT = null;
+      state.crossQ = null;
+      state.scrubIndex = null;
+
+      for (const s of ['left', 'right']) {
+        const c = config[s];
+        const k = BRIDGES[c.bridge].k;
+        state[s] = { Th: c.T0, Tc: COLD_INIT_T, Q: 0, rate: k * Math.max(0, c.T0 - COLD_INIT_T), phase: 0 };
+      }
+      state.history = [makeSnapshot()];
+
+      byId('milestone-pill').hidden = true;
+      byId('scrub-stage-badge').hidden = true;
+      byId('guess-strip').hidden = false;
+      updateMainButton();
+      render();
+    }
+
+    function updateMainButton() {
+      const btn = byId('btn-main');
+      btn.classList.remove('is-secondary');
+      if (state.running) {
+        btn.textContent = '暫停觀察';
+        btn.classList.add('is-secondary');
+      } else if ((state.milestoneShown || state.t >= 8) && !state.revealedOnce) {
+        btn.textContent = '喚醒舊物・看原理！';
+      } else if (state.t >= MAX_TIME) {
+        btn.textContent = '再看一次';
+      } else if (state.t > 0) {
+        btn.textContent = '繼續傳熱';
+      } else {
+        btn.textContent = '開始傳熱';
+      }
+    }
+
+    function triggerMilestone(text) {
+      state.milestoneShown = true;
+      const pill = byId('milestone-pill');
+      pill.textContent = text;
+      pill.hidden = false;
+    }
+
+    function stepPhysics(dtTotal) {
+      const steps = Math.max(1, Math.ceil(dtTotal / 0.01));
+      const dt = dtTotal / steps;
+
+      for (let i = 0; i < steps; i++) {
+        if (state.t >= MAX_TIME) {
+          state.t = MAX_TIME;
+          state.running = false;
+          updateMainButton();
+          break;
+        }
+        const prevDiff = state.right.Q - state.left.Q;
+        for (const s of ['left', 'right']) {
+          const o = state[s], c = config[s];
+          const k = BRIDGES[c.bridge].k;
+          const Ch = c.m * MATERIALS[c.mat].s;
+          const Cc = COLD_MASS * 1.0;
+          const dT = o.Th - o.Tc;
+          if (dT > 1e-6) {
+            const rate = k * dT;
+            const maxDQ = dT / (1 / Ch + 1 / Cc);
+            const dQ = Math.min(rate * dt, maxDQ);
+            o.Th -= dQ / Ch;
+            o.Tc += dQ / Cc;
+            o.Q += dQ;
+            o.rate = k * Math.max(0, o.Th - o.Tc);
+            o.phase = (o.phase + (o.rate / 1600) * dt) % 1;
+          } else {
+            o.rate = 0;
+          }
+        }
+        state.t = Math.min(MAX_TIME, state.t + dt);
+
+        if (!state.milestoneShown) {
+          if (config.chapter === 1 && prevDiff <= 0 && (state.right.Q - state.left.Q) > 0 && state.t > 0.2) {
+            state.crossT = state.t;
+            state.crossQ = state.right.Q / 1000;
+            triggerMilestone('看右邊大鐵鍋！它慢慢流，累計熱量反而超過滾燙的小銅壺了');
+          } else if (config.chapter === 2 && state.t >= 3.5) {
+            triggerMilestone('看右邊鑄鐵塊！才送出沒多少熱，溫度就已經暴跌快停了');
+          } else if (config.chapter === 3 && state.t >= 6.0) {
+            triggerMilestone('銅橋快衝到終點虛線了，木橋走得慢，但正往同一條終點線前進！');
+          }
+        }
+
+        const last = state.history[state.history.length - 1];
+        if (!last || state.t - last.t >= 0.05 || state.t >= MAX_TIME) {
+          state.history.push(makeSnapshot());
+        }
+      }
+    }
+
+    function getActiveSnapshot() {
+      if (state.scrubIndex !== null && state.history[state.scrubIndex]) {
+        return state.history[state.scrubIndex];
+      }
+      return state.history[state.history.length - 1] || makeSnapshot();
+    }
+
+    function renderSide(prefix, side, snap, maxRate, kcalPerBlock) {
+      const c = config[side];
+      const mat = MATERIALS[c.mat], br = BRIDGES[c.bridge];
+      const Th = side === 'left' ? snap.lTh : snap.rTh;
+      const Tc = side === 'left' ? snap.lTc : snap.rTc;
+      const Q  = side === 'left' ? snap.lQ  : snap.rQ;
+      const rate = side === 'left' ? snap.lRate : snap.rRate;
+      const phase = side === 'left' ? snap.lPhase : snap.rPhase;
+
+      const dT = Math.max(0, Th - Tc);
+      const qKcal = Q / 1000;
+
+      const sideName = side === 'left' ? '左組' : '右組';
+      byId(`${side}-label`).textContent = `${sideName}｜${c.T0}°C・${c.m}g ${mat.label}（${br.name}）`;
+
+      const h = Math.round(24 + ((c.m - 100) / 1400) * 84);
+      const y = 152 - h;
+      const hotFill = byId(`${prefix}-hot-fill`);
+      hotFill.setAttribute('y', String(y));
+      hotFill.setAttribute('height', String(h));
+      hotFill.setAttribute('fill', matFillColor(c.mat, Th));
+      byId(`${prefix}-cold-fill`).setAttribute('fill', matFillColor('water', Tc));
+
+      byId(`${prefix}-hot-temp`).textContent = `${Th.toFixed(1)}°C`;
+      byId(`${prefix}-hot-sub`).textContent = `${c.m}g ${mat.label}`;
+      byId(`${prefix}-cold-temp`).textContent = `${Tc.toFixed(1)}°C`;
+
+      const brRect = byId(`${prefix}-bridge-rect`);
+      brRect.setAttribute('fill', br.fill);
+      brRect.setAttribute('stroke', br.stroke);
+
+      byId(`${prefix}-dt-text`).textContent = `溫差 ${dT.toFixed(1)}°C`;
+      const intensity = Math.min(1, rate / maxRate);
+      byId(`${prefix}-speed-word`).textContent =
+        snap.t === 0 ? `${br.name}・準備開始` :
+        dT < 0.5 ? `${br.name}・已達熱平衡` :
+        intensity > 0.5 ? `${br.name}・熱流衝很快！` :
+        intensity > 0.16 ? `${br.name}・穩定流動中` : `${br.name}・慢慢流動`;
+
+      const dots = byId(`${prefix}-flow-particles`).children;
+      for (let i = 0; i < dots.length; i++) {
+        const frac = (i / dots.length + (reducedMotion ? 0 : phase)) % 1;
+        const x = 146 + frac * 138;
+        const rad = dT < 0.3 ? 0 : (3.0 + intensity * 3.8);
+        dots[i].setAttribute('cx', x.toFixed(1));
+        dots[i].setAttribute('cy', '96');
+        dots[i].setAttribute('r', rad.toFixed(1));
+        dots[i].setAttribute('opacity', dT < 0.3 ? '0' : String(0.35 + intensity * 0.65));
+      }
+
+      const fills = byId(`${prefix}-heat-tray`).querySelectorAll('[data-role="fill"]');
+      fills.forEach((rect, idx) => {
+        const frac = Math.max(0, Math.min(1, (qKcal - idx * kcalPerBlock) / kcalPerBlock));
+        rect.setAttribute('width', (frac * Number(rect.dataset.maxW)).toFixed(1));
+      });
+
+      const tLine = byId(`${prefix}-target-line`);
+      if (CHAPTERS[config.chapter].showTargetLine) {
+        const eqKcal = computeEq(c).Qcal / 1000;
+        const frac = Math.min(1, eqKcal / (kcalPerBlock * TRAY_BLOCKS));
+        const lx = 40 + frac * 350;
+        tLine.setAttribute('x1', lx.toFixed(1));
+        tLine.setAttribute('x2', lx.toFixed(1));
+        tLine.hidden = false;
+      } else {
+        tLine.hidden = true;
+      }
+
+      const rise = Tc - COLD_INIT_T;
+      byId(`${prefix}-heat-caption`).textContent =
+        snap.t === 0 ? '尚未送出' : `已送出 ${qKcal.toFixed(1)} 千卡（冷水升高 ${rise.toFixed(1)}°C）`;
+    }
+
+    function renderCharts(snap) {
+      if (!state.chartsOpen) return;
+
+      const maxDT = Math.max(80, config.left.T0 - 20, config.right.T0 - 20);
+      const maxQ = Math.max(10, Math.ceil(Math.max(computeEq(config.left).Qcal, computeEq(config.right).Qcal) / 2000) * 2);
+      const xFor = t => PAD_L + (t / MAX_TIME) * PLOT_W;
+      const yDT = v => PAD_T + PLOT_H - (v / maxDT) * PLOT_H;
+      const yQ  = v => PAD_T + PLOT_H - (v / maxQ) * PLOT_H;
+
+      function drawAxes(id, maxV, yUnit) {
+        let s = '';
+        // Horizontal gridlines & Y ticks
+        for (let i = 0; i <= 4; i++) {
+          const y = PAD_T + PLOT_H - (i / 4) * PLOT_H;
+          s += `<line x1="${PAD_L}" y1="${y}" x2="${CW - PAD_R}" y2="${y}" stroke="${i === 0 ? '#bdb5a4' : '#ebe6da'}" stroke-width="${i === 0 ? 1.4 : 1}"/>`;
+          if (i % 2 === 0) {
+            s += `<text x="${PAD_L - 6}" y="${y + 4}" text-anchor="end" font-size="10.5" font-weight="600" fill="#6b746f">${Math.round((maxV / 4) * i)}${i === 4 ? yUnit : ''}</text>`;
+          }
+        }
+        // Vertical time axis ticks (0s, 5s, 10s, 15s, 20s, 25s)
+        for (const tTick of [0, 5, 10, 15, 20, 25]) {
+          const x = xFor(tTick);
+          s += `<line x1="${x}" y1="${PAD_T}" x2="${x}" y2="${PAD_T + PLOT_H}" stroke="${tTick === 0 ? '#bdb5a4' : '#f0ece2'}" stroke-width="1"/>`;
+          s += `<line x1="${x}" y1="${PAD_T + PLOT_H}" x2="${x}" y2="${PAD_T + PLOT_H + 4}" stroke="#8d8678" stroke-width="1.2"/>`;
+          s += `<text x="${x}" y="${CH - 9}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5e6863">${tTick}秒</text>`;
+        }
+        byId(id).innerHTML = s;
+      }
+
+      drawAxes('grid-dt', maxDT, '°C');
+      drawAxes('grid-q', maxQ, '');
+
+      const path = (k, yFn) => state.history.map((p, i) => `${i ? 'L' : 'M'}${xFor(p.t).toFixed(1)},${yFn(p[k]).toFixed(1)}`).join(' ');
+      byId('curve-dt-l').setAttribute('d', path('dtL', yDT));
+      byId('curve-dt-r').setAttribute('d', path('dtR', yDT));
+      byId('curve-q-l').setAttribute('d', path('qL', yQ));
+      byId('curve-q-r').setAttribute('d', path('qR', yQ));
+
+      const crossDot = byId('cross-dot');
+      if (state.crossT !== null) {
+        crossDot.setAttribute('cx', xFor(state.crossT).toFixed(1));
+        crossDot.setAttribute('cy', yQ(state.crossQ).toFixed(1));
+        crossDot.hidden = false;
+      } else {
+        crossDot.hidden = true;
+      }
+
+      // Prominent draggable vertical time line + pill handle (always visible!)
+      const cxNum = xFor(snap.t);
+      const cx = cxNum.toFixed(1);
+      const pillW = 66;
+      const pillX = Math.max(PAD_L - 8, Math.min(CW - PAD_R - pillW + 6, cxNum - pillW / 2)).toFixed(1);
+      const pillCenterX = (Number(pillX) + pillW / 2).toFixed(1);
+      const pillLabel = `◄ ${snap.t.toFixed(1)}秒 ►`;
+      const lineColor = state.scrubIndex !== null ? '#ED682D' : '#222a27';
+
+      for (const suffix of ['dt', 'q']) {
+        const line = byId(`scrub-line-${suffix}`);
+        line.setAttribute('x1', cx);
+        line.setAttribute('x2', cx);
+        line.setAttribute('stroke', lineColor);
+        const pill = byId(`scrub-pill-${suffix}`);
+        pill.setAttribute('x', pillX);
+        pill.setAttribute('fill', lineColor);
+        const txt = byId(`scrub-pill-text-${suffix}`);
+        txt.setAttribute('x', pillCenterX);
+        txt.textContent = pillLabel;
+      }
+      const setDot = (id, yVal) => {
+        const d = byId(id);
+        d.setAttribute('cx', cx);
+        d.setAttribute('cy', yVal.toFixed(1));
+      };
+      setDot('scrub-dot-dt-l', yDT(snap.dtL));
+      setDot('scrub-dot-dt-r', yDT(snap.dtR));
+      setDot('scrub-dot-q-l', yQ(snap.qL));
+      setDot('scrub-dot-q-r', yQ(snap.qR));
+
+      // Live / Scrub readout card
+      byId('readout-time').textContent = `經過時間：${snap.t.toFixed(1)} 秒`;
+      byId('readout-mode').textContent = state.scrubIndex !== null ? '拉線檢視中' : (state.running ? '模擬中' : '即時');
+      byId('readout-left').textContent = `左組：${snap.lTh.toFixed(1)}°C → 冷水 ${snap.lTc.toFixed(1)}°C（溫差 ${snap.dtL.toFixed(1)}°C｜${snap.qL.toFixed(1)} 千卡）`;
+      byId('readout-right').textContent = `右組：${snap.rTh.toFixed(1)}°C → 冷水 ${snap.rTc.toFixed(1)}°C（溫差 ${snap.dtR.toFixed(1)}°C｜${snap.qR.toFixed(1)} 千卡）`;
+    }
+
+    function openReveal() {
+      state.running = false;
+      state.scrubIndex = null;
+      byId('scrub-stage-badge').hidden = true;
+      state.revealedOnce = true;
+      const ch = CHAPTERS[config.chapter];
+      const eqL = computeEq(config.left), eqR = computeEq(config.right);
+
+      byId('reveal-ch-tag').textContent = `${ch.tag}｜舊物覺醒`;
+      byId('awaken-name').textContent = `「${ch.awaken}」`;
+      byId('reveal-main').textContent = ch.conclusion;
+      byId('reveal-more').textContent = ch.more;
+      byId('reveal-points').innerHTML = `
+        <div class="reveal-point"><strong>左組（${config.left.T0}°C・${config.left.m}g ${MATERIALS[config.left.mat].label}・${BRIDGES[config.left.bridge].name}）</strong>：平衡溫度 ${eqL.Teq.toFixed(1)}°C，最終總熱量 <strong>${(eqL.Qcal / 1000).toFixed(1)} 千卡</strong>。</div>
+        <div class="reveal-point"><strong>右組（${config.right.T0}°C・${config.right.m}g ${MATERIALS[config.right.mat].label}・${BRIDGES[config.right.bridge].name}）</strong>：平衡溫度 ${eqR.Teq.toFixed(1)}°C，最終總熱量 <strong>${(eqR.Qcal / 1000).toFixed(1)} 千卡</strong>。</div>
+      `;
+
+      const nextBtn = byId('btn-next-ch');
+      const nextNames = { 1: '二', 2: '三', 3: '四' };
+      nextBtn.textContent = config.chapter < 4 ? `前往第${nextNames[config.chapter]}章 →` : '回到第一章重溫';
+      byId('reveal-modal').hidden = false;
+      updateMainButton();
+      render();
+    }
+
+    function render() {
+      const snap = getActiveSnapshot();
+      const maxRate = Math.max(
+        3000,
+        BRIDGES[config.left.bridge].k * (config.left.T0 - 20),
+        BRIDGES[config.right.bridge].k * (config.right.T0 - 20)
+      );
+      const eqMax = Math.max(10, computeEq(config.left).Qcal / 1000, computeEq(config.right).Qcal / 1000);
+      const kcalPerBlock = eqMax > 10 ? eqMax / TRAY_BLOCKS : 0.5;
+
+      renderSide('l', 'left', snap, maxRate, kcalPerBlock);
+      renderSide('r', 'right', snap, maxRate, kcalPerBlock);
+      renderCharts(snap);
+
+      const badge = byId('scrub-stage-badge');
+      if (state.scrubIndex !== null) {
+        byId('scrub-stage-text').textContent = `拉線檢視：第 ${snap.t.toFixed(1)} 秒`;
+        badge.hidden = false;
+      } else {
+        badge.hidden = true;
+      }
+
+      if (isCheck) {
+        const bar = byId('check-bar');
+        bar.hidden = false;
+        const errL = Math.abs((config.left.T0 - snap.lTh) * config.left.m * MATERIALS[config.left.mat].s - (snap.lTc - 20) * COLD_MASS);
+        const errR = Math.abs((config.right.T0 - snap.rTh) * config.right.m * MATERIALS[config.right.mat].s - (snap.rTc - 20) * COLD_MASS);
+        bar.textContent = `[check=1] ch=${config.chapter} t=${snap.t.toFixed(1)}s scrub=${state.scrubIndex} | errL=${errL.toExponential(1)} errR=${errR.toExponential(1)}`;
+      }
+    }
+
+    // Stock-app-style timeline scrubbing on either SVG chart
+    function scrubFromPointer(svgEl, clientX) {
+      if (state.history.length < 2) return;
+      const rect = svgEl.getBoundingClientRect();
+      const svgX = ((clientX - rect.left) / rect.width) * CW;
+      const clampedT = Math.max(0, Math.min(state.t, ((svgX - PAD_L) / PLOT_W) * MAX_TIME));
+
+      // Find nearest snapshot in history
+      let bestIdx = 0, bestDiff = Infinity;
+      for (let i = 0; i < state.history.length; i++) {
+        const diff = Math.abs(state.history[i].t - clampedT);
+        if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+      }
+      state.running = false;
+      state.scrubIndex = bestIdx;
+      updateMainButton();
+      render();
+    }
+
+    for (const svgId of ['svg-chart-dt', 'svg-chart-q']) {
+      const el = byId(svgId);
+      let dragging = false;
+      el.addEventListener('pointerdown', e => {
+        dragging = true;
+        el.setPointerCapture(e.pointerId);
+        scrubFromPointer(el, e.clientX);
+      });
+      el.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        scrubFromPointer(el, e.clientX);
+      });
+      el.addEventListener('pointerup', () => { dragging = false; });
+      el.addEventListener('pointercancel', () => { dragging = false; });
+    }
+
+    byId('btn-exit-scrub').addEventListener('click', () => {
+      state.scrubIndex = null;
+      render();
+    });
+
+    // Animation loop
+    let lastTs = 0;
+    function tick(ts) {
+      if (state.running) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        stepPhysics(dt * state.speed);
+        render();
+      } else {
+        lastTs = 0;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Setting popovers (left / right)
+    const SETTING_POPS = [
+      ['pill-left', 'pop-left'],
+      ['pill-right', 'pop-right']
+    ];
+    function closeSettingPopovers() {
+      for (const [b, p] of SETTING_POPS) {
+        byId(p).hidden = true;
+        byId(b).setAttribute('aria-expanded', 'false');
+      }
+    }
+    for (const [b, p] of SETTING_POPS) {
+      byId(b).addEventListener('click', () => {
+        const willOpen = byId(p).hidden;
+        closeSettingPopovers();
+        if (willOpen) {
+          byId(p).hidden = false;
+          byId(b).setAttribute('aria-expanded', 'true');
+        }
+      });
+    }
+    document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', closeSettingPopovers));
+
+    // Right Charts Sidebar toggle
+    function setChartsOpen(open) {
+      state.chartsOpen = open;
+      byId('charts-sidebar').hidden = !open;
+      byId('workspace-grid').classList.toggle('charts-open', open);
+      byId('pill-charts').setAttribute('aria-expanded', String(open));
+      if (!open) state.scrubIndex = null;
+      render();
+    }
+    byId('pill-charts').addEventListener('click', () => {
+      closeSettingPopovers();
+      setChartsOpen(!state.chartsOpen);
+    });
+    byId('btn-close-charts').addEventListener('click', () => setChartsOpen(false));
+
+    // Chapter tabs
+    document.querySelectorAll('.ch-tab').forEach(tab => {
+      tab.addEventListener('click', () => loadChapter(Number(tab.dataset.ch)));
+    });
+
+    // - / + steppers
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const side = btn.dataset.side, prop = btn.dataset.prop, delta = Number(btn.dataset.delta);
+        const min = prop === 'T0' ? 30 : 100, max = prop === 'T0' ? 100 : 1500;
+        config[side][prop] = Math.max(min, Math.min(max, config[side][prop] + delta));
+        state.revealedOnce = false;
+        syncControlLabels();
+        resetSim();
+      });
+    });
+
+    // Material & bridge chips
+    document.querySelectorAll('.chip-row').forEach(row => {
+      row.querySelectorAll('.opt-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          config[row.dataset.side][row.dataset.kind] = chip.dataset.val;
+          state.revealedOnce = false;
+          syncControlLabels();
+          resetSim();
+        });
+      });
+    });
+
+    byId('pill-speed').addEventListener('click', () => {
+      state.speed = state.speed === 1 ? 0.5 : state.speed === 0.5 ? 2 : 1;
+      syncControlLabels();
+    });
+
+    byId('btn-main').addEventListener('click', () => {
+      closeSettingPopovers();
+      if (state.scrubIndex !== null) {
+        state.scrubIndex = null;
+      }
+      if (!state.running && (state.milestoneShown || state.t >= 8) && !state.revealedOnce) {
+        openReveal();
+        return;
+      }
+      if (state.t >= MAX_TIME) {
+        state.revealedOnce = false;
+        resetSim();
+      }
+      state.running = !state.running;
+      byId('guess-strip').hidden = true;
+      updateMainButton();
+      render();
+    });
+
+    byId('btn-reset').addEventListener('click', () => {
+      state.revealedOnce = false;
+      resetSim();
+    });
+
+    byId('btn-close-reveal').addEventListener('click', () => { byId('reveal-modal').hidden = true; });
+    byId('reveal-modal').addEventListener('click', e => { if (e.target === byId('reveal-modal')) byId('reveal-modal').hidden = true; });
+    byId('btn-next-ch').addEventListener('click', () => {
+      byId('reveal-modal').hidden = true;
+      loadChapter(config.chapter < 4 ? config.chapter + 1 : 1);
+    });
+
+    document.querySelectorAll('.guess-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.guess = btn.dataset.guess;
+        document.querySelectorAll('.guess-chip').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+
+    initVisuals();
+    loadChapter(1);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

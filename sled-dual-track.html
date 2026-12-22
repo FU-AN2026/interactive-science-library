@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>雪橇雙跑道｜霓虹工坊</title>
+  <link rel="stylesheet" href="sled-friction/style.css">
+  <script type="module" src="sled-friction/app.mjs"></script>
+<link rel="stylesheet" href="transport-dock.css"><link rel="stylesheet" href="local-integration.css"></head>
+<body data-tool="sled">
+<a class="skip" href="#tracks">跳至兩條跑道</a>
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#d7a26c"/><stop offset=".45" stop-color="#ae7145"/><stop offset="1" stop-color="#72452e"/></linearGradient>
+  <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e3f7ff"/><stop offset=".28" stop-color="#8ca5b0"/><stop offset=".5" stop-color="#edf8fa"/><stop offset=".7" stop-color="#536770"/><stop offset="1" stop-color="#a5c4cf"/></linearGradient>
+  <linearGradient id="endwood" x2="0" y2="1"><stop stop-color="#c28a53"/><stop offset="1" stop-color="#71432c"/></linearGradient>
+  <symbol id="sled" viewBox="0 0 400 180">
+   <ellipse cx="201" cy="153" rx="165" ry="13" fill="#000" opacity=".35"/>
+   <path d="M49 129H292Q335 129 340 75Q340 61 350 61Q363 62 362 80Q355 145 297 145H47Z" fill="url(#steel)" stroke="#243d47" stroke-width="3"/>
+   <path d="M49 131H292Q337 131 343 76" fill="none" stroke="#e1f5fa" stroke-width="3"/>
+   <path d="M25 147H290Q351 147 362 87Q363 75 374 76Q385 79 383 94Q369 165 294 165H26Z" fill="url(#steel)" stroke="#243d47" stroke-width="3"/>
+   <path d="M27 151H293Q356 151 366 91" fill="none" stroke="#f5fdff" stroke-width="3" opacity=".9"/>
+   <path d="M83 95L78 145H99L105 95M249 94L243 146H265L271 94" fill="url(#steel)" stroke="#334e57" stroke-width="3"/>
+   <path d="M64 57L287 46L321 76L94 90Z" fill="url(#wood)" stroke="#452e23" stroke-width="3"/>
+   <path d="M94 90L321 76L320 91L94 105Z" fill="url(#endwood)" stroke="#452e23" stroke-width="3"/>
+   <path d="M64 57L94 90V105L62 73Z" fill="#a16a41" stroke="#452e23" stroke-width="3"/>
+   <g fill="none" stroke="#674129" stroke-width="2"><path d="M72 66L296 54M82 76L307 65"/><path d="M113 59L181 55M199 72L272 68M140 81L215 77" opacity=".6"/></g>
+   <path d="M94 92L318 78" stroke="#e5b780" stroke-width="2"/>
+   <g fill="#b9c5c5" stroke="#3d535b" stroke-width="1.6"><ellipse cx="86" cy="62" rx="4" ry="2"/><ellipse cx="281" cy="52" rx="4" ry="2"/><ellipse cx="106" cy="82" rx="4" ry="2"/><ellipse cx="304" cy="71" rx="4" ry="2"/><circle cx="88" cy="139" r="3"/><circle cx="254" cy="139" r="3"/></g>
+   <path d="M303 73Q321 45 338 48Q354 50 350 68" fill="none" stroke="#835332" stroke-width="12"/>
+   <path d="M303 71Q321 44 338 48Q350 50 348 62" fill="none" stroke="#d8a66d" stroke-width="4"/>
+  </symbol>
+ </defs>
+</svg>
+<main class="workshop">
+ <header class="masthead">
+  <div><p class="eyebrow">NEON WORKSHOP / FRICTION LAB</p><h1>雪橇雙跑道<span>哪邊先停？</span></h1></div>
+  <div class="header-links"><span class="preview-tag">本機整合預覽・未上線</span><a href="index.html#category/mechanics" target="_top">← 返回力學工具庫</a></div>
+ </header>
+ <section class="conditions" aria-label="固定比較條件">
+  <strong>同一規格・鋼底雪橇</strong><span>質量 <b>2 kg</b></span><span>起始速度 <b>2 m/s →</b></span><span>水平路面・出發後不再推</span>
+ </section>
+ <div class="question"><strong>先猜一猜</strong><p>同樣快出發，哪邊先停？停止位置會差多少？</p><span>只換接觸面，其他條件相同。</span></div>
+ <section class="console" aria-label="共同播放控制">
+  <div class="buttons"><button id="start" class="primary">▶ 同步出發</button><button id="pause" disabled>Ⅱ 暫停</button><button id="reset">↺ 重來</button></div>
+  <div class="clock"><span>共同比較時間</span><output id="clock">0.00 <small>s</small></output></div>
+  <p id="status" role="status" aria-live="polite">準備好了。兩條跑道會在同一瞬間出發。</p>
+ </section>
+ <section id="tracks" class="lanes" aria-label="雙跑道比較" tabindex="-1"></section>
+ <footer>
+  <p><b>讀圖方式：</b>雪橇接觸面的橘色箭頭代表滑動摩擦力；藍色箭頭代表速度。相同箭頭種類使用相同比例，速度和力的箭頭不可互相比長度。白點是雪橇的位置參考點，跑道使用共同距離刻度；停止標記只在該雪橇實際停下後出現。</p>
+  <details><summary>教材近似值、模型與來源</summary>
+   <p>兩邊皆為2 kg的鋼底模型雪橇，初速度2 m/s，g＝9.8 m/s²。採水平面、定值滑動摩擦、無空氣阻力與後續推力的簡化模型：f＝μₖmg，v＝max(0, v₀−μₖgt)，x＝v₀τ−½μₖgτ²，τ＝min(t, v₀/μₖg)。停下後外力為零，摩擦力也為零，不反向滑動。這版只選接觸面，不開放調整係數、質量或初速度。</p>
+   <p>冰面μₖ≈0.02，乾燥鋼板μₖ≈0.30，取自<a href="https://openstax.org/books/university-physics-volume-1/pages/6-2-friction" target="_blank" rel="noopener">OpenStax表6.1的近似係數</a>。它們不是本雪橇實測，也不是同一套設備的成對測量；真實結果受溫度、粗糙度、速度與鋼材狀態影響，參考<a href="https://www.mdpi.com/2075-4442/6/1/26" target="_blank" rel="noopener">鋼—冰摩擦實驗</a>。</p>
+  </details>
+  <p class="limits">教學示意模型。真人平板觸控、學生理解與教室投影：未驗證。無帳號、無資料上傳；離開頁面不保存操作。</p>
+ </footer>
+</main>
+</body></html>

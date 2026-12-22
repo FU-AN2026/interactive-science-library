@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>透鏡光路・數位尺</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#17212b;font-family:system-ui,"Microsoft JhengHei",sans-serif}main{max-width:900px;margin:auto;padding:20px}h1{font-size:24px;margin:0 0 8px}p{line-height:1.6}button,input{font:inherit}button{min-height:46px;padding:8px 16px;border:1px solid #a7b0bb;border-radius:8px;background:white;color:inherit}button[aria-pressed=true]{background:#243e57;color:white}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.stage{background:white;border:1px solid #c9d0d8;border-radius:12px;overflow:hidden}svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}.ruler{cursor:move}.handle{cursor:grab}#status{min-height:28px}details label{display:block;margin:12px 0}input[type=range]{width:100%;min-height:44px}small{color:#4f5e6c}.legend{display:flex;gap:20px;flex-wrap:wrap}.dash{display:inline-block;width:28px;border-top:3px dashed #2563a5;vertical-align:middle}button:focus-visible,input:focus-visible{outline:3px solid #a85400;outline-offset:3px}
+</style></head><body><main>
+<h1>透鏡光路・數位尺</h1><small>自行對齊入射光線，再沿尺畫延長線</small>
+<p>拖動尺身移動，拖動圓形把手旋轉。對齊入射光線後，切換「沿尺畫線」，從鏡片交點沿尺向右拖曳。</p>
+<div class="bar"><button id="align" aria-pressed="true">調整尺</button><button id="draw" aria-pressed="false">沿尺畫線</button><button id="clear">清除畫線</button></div>
+<div class="stage"><svg id="scene" viewBox="0 0 800 460" role="img" aria-label="丙圖上方一條光線與可移動旋轉的數位尺">
+<defs><marker id="ray-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#17212b"/></marker></defs>
+<text x="30" y="40" font-size="24" fill="#17212b">丙</text>
+<rect x="345" y="70" width="10" height="310" fill="#eef0f2" stroke="#59636d" stroke-width="2"/>
+<path d="M130 250 L350 190 L630 150" fill="none" stroke="#17212b" stroke-width="3"/>
+<path d="M180 236.36 L255 215.91" fill="none" stroke="#17212b" stroke-width="3" marker-end="url(#ray-arrow)"/>
+<path d="M460 174.29 L535 163.57" fill="none" stroke="#17212b" stroke-width="3" marker-end="url(#ray-arrow)"/>
+<g id="lines" fill="none" stroke="#2563a5" stroke-width="3" stroke-dasharray="10 7"></g>
+<g id="ruler"><rect id="ruler-body" class="ruler" x="-240" y="0" width="480" height="58" rx="5" fill="#e6b859" fill-opacity=".28" stroke="#82621c" stroke-width="2"/><path id="ticks" stroke="#82621c" stroke-width="1"/><line x1="-240" y1="0" x2="240" y2="0" stroke="#82621c" stroke-width="3"/><circle id="rotate-hit" cx="215" cy="30" r="55" fill="transparent"/><circle id="rotate" class="handle" cx="215" cy="30" r="23" fill="#fff5d7" stroke="#82621c" stroke-width="2"/><text x="215" y="36" text-anchor="middle" font-size="18" pointer-events="none">↻</text></g>
+<line id="draw-preview" visibility="hidden" stroke="#2563a5" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" pointer-events="none" aria-hidden="true"/></svg></div>
+<div class="legend"><span>實線：題目光線</span><span><i class="dash"></i> 虛線：自己畫的延長線</span></div>
+<p id="status" role="status" aria-live="polite">先移動與旋轉尺，對齊入射光線。</p>
+<details><summary>鍵盤調整尺</summary><label>水平位置 <input id="x" type="range" min="120" max="680" value="400"></label><label>垂直位置 <input id="y" type="range" min="40" max="390" value="300"></label><label>旋轉角度 <input id="angle" type="range" min="-90" max="90" step="0.5" value="0"></label><button id="keyboard-line">沿目前尺邊畫線</button></details>
+<p>畫好後，說說：延長線與實際光線有什麼差異？你從哪裡畫、往哪個方向畫，為什麼？</p>
+</main><script>
+(()=>{
+const svg=document.getElementById('scene'),ruler=document.getElementById('ruler'),lines=document.getElementById('lines'),status=document.getElementById('status');
+const preview=document.getElementById('draw-preview');
+const controls={x:document.getElementById('x'),y:document.getElementById('y'),angle:document.getElementById('angle')};
+let state={x:400,y:300,angle:0},mode='align',drag=null;
+const ns='http://www.w3.org/2000/svg';
+document.getElementById('ticks').setAttribute('d',Array.from({length:47},(_,i)=>{const x=-230+i*10;return `M${x} 0v${i%5===0?20:10}`}).join(' '));
+function render(){ruler.setAttribute('transform',`translate(${state.x} ${state.y}) rotate(${state.angle})`);for(const k in controls)controls[k].value=state[k];}
+function point(e){const p=new DOMPoint(e.clientX,e.clientY);return p.matrixTransform(svg.getScreenCTM().inverse());}
+function project(p){const a=state.angle*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a),t=(p.x-state.x)*dx+(p.y-state.y)*dy;return{x:state.x+t*dx,y:state.y+t*dy};}
+function showPreview(p){const scale=800/svg.getBoundingClientRect().width,a=state.angle*Math.PI/180,half=44*scale,cx=p.x,cy=p.y-22*scale;preview.setAttribute('x1',cx-half*Math.cos(a));preview.setAttribute('y1',cy-half*Math.sin(a));preview.setAttribute('x2',cx+half*Math.cos(a));preview.setAttribute('y2',cy+half*Math.sin(a));preview.setAttribute('visibility','visible');}
+function newLine(p){const l=document.createElementNS(ns,'line');l.setAttribute('x1',p.x);l.setAttribute('y1',p.y);l.setAttribute('x2',p.x);l.setAttribute('y2',p.y);lines.append(l);return l;}
+function setMode(m){mode=m;document.getElementById('align').setAttribute('aria-pressed',m==='align');document.getElementById('draw').setAttribute('aria-pressed',m==='draw');status.textContent=m==='align'?'拖尺身移動；拖圓形把手旋轉。':'從鏡片交點沿尺向右拖曳畫線；畫線只跟隨目前尺的方向。';}
+svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const p=point(e);if((e.target.id==='rotate'||e.target.id==='rotate-hit')){drag={type:'rotate',start:Math.atan2(p.y-state.y,p.x-state.x),angle:state.angle};}else if(mode==='draw'){const s=project(p);drag={type:'draw',line:newLine(s)};showPreview(p);status.textContent='畫線中；游標上方淡虛線表示正在拖曳。';}else if(e.target.id==='ruler-body'||e.target.closest('#ruler')){drag={type:'move',p,x:state.x,y:state.y};}else return;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const p=point(e);if(drag.type==='move'){state.x=Math.max(120,Math.min(680,drag.x+p.x-drag.p.x));state.y=Math.max(40,Math.min(390,drag.y+p.y-drag.p.y));render();}else if(drag.type==='rotate'){let a=drag.angle+(Math.atan2(p.y-state.y,p.x-state.x)-drag.start)*180/Math.PI;a=((a+180)%360+360)%360-180;state.angle=Math.max(-90,Math.min(90,a));render();}else{showPreview(p);const end=project(p);drag.line.setAttribute('x2',end.x);drag.line.setAttribute('y2',end.y);}});
+function end(){preview.setAttribute('visibility','hidden');if(drag?.type==='draw'){const l=drag.line;if(Math.hypot(+l.getAttribute('x2')-l.getAttribute('x1'),+l.getAttribute('y2')-l.getAttribute('y1'))<3)l.remove();else status.textContent='已保留你的畫線。比較虛線與實際出射光線，說明理由。';}drag=null;}
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);svg.addEventListener('lostpointercapture',end);
+for(const k in controls)controls[k].addEventListener('input',()=>{state[k]=+controls[k].value;render();});
+document.getElementById('align').onclick=()=>setMode('align');document.getElementById('draw').onclick=()=>setMode('draw');document.getElementById('clear').onclick=()=>{lines.replaceChildren();status.textContent='已清除畫線；尺的位置保持不變。';};
+document.getElementById('keyboard-line').onclick=()=>{const a=state.angle*Math.PI/180,s={x:state.x,y:state.y},l=newLine(s);l.setAttribute('x2',s.x+240*Math.cos(a));l.setAttribute('y2',s.y+240*Math.sin(a));status.textContent='已從目前尺邊中心向右畫線；位置與方向依你的調整。';};
+render();
+})();
+</script></body></html>
+
+
